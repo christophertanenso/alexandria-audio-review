@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alexandria Audio Praetoria · Direction B · The Listening Room (mock-up)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --walnut:#161009; --walnut-2:#221a10; --paper:#f6f1e6; --paper-2:#efe7d6;
+  --ink:#2b2318; --ink-soft:#5a4d3b; --gold:#b3893a; --gold-bright:#d4aa5a;
+  --hairline:#d9cdb4; --hairline-dark:#3a2f1c;
+  --d-body:#cabfa3; --d-strong:#e8dfc8; --d-cap:#9b8a63; --d-sub:#cdbf9f;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --text:'Spectral',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;background:var(--walnut);color:var(--d-body);font:400 18px/1.7 var(--text)}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+:focus-visible{outline:1px solid var(--gold-bright);outline-offset:2px}
+.paper :focus-visible{outline-color:var(--gold)}
+
+.wrap{max-width:1408px;margin:0 auto;padding:0 64px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+
+.eyebrow{font:400 11px/1.6 var(--mono);letter-spacing:.32em;text-transform:uppercase;color:var(--gold-bright)}
+.h2{font:500 clamp(34px,4.2vw,54px)/1.08 var(--serif);color:var(--paper);letter-spacing:.005em}
+.confirm{display:inline-block;font:400 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-bright);border:1px solid var(--gold-bright);padding:5px 7px 4px;vertical-align:middle;white-space:nowrap}
+.paper .confirm{color:var(--ink-soft);border-color:var(--gold)}
+.btn{display:inline-block;font:400 11px/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;text-align:center;text-decoration:none;color:var(--paper);background:transparent;border:1px solid var(--gold-bright);padding:17px 26px 16px}
+.btn:hover{background:var(--walnut-2);color:var(--gold-bright)}
+.btn-s{padding:10px 14px 9px;font-size:10.5px;letter-spacing:.18em}
+
+/* internal strip */
+.strip{background:var(--walnut-2);border-bottom:1px solid var(--hairline-dark);font:400 10px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--d-cap)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+.strip a{color:var(--d-strong);text-decoration:none;border-bottom:1px solid var(--hairline-dark);margin-left:16px}
+.strip a:first-child{margin-left:0}
+
+/* header */
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:24px;padding-bottom:22px}
+.wordmark{font:400 15px/1 var(--serif);letter-spacing:.42em;text-transform:uppercase;color:var(--gold-bright);text-decoration:none;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:34px}
+.nav ul{display:flex;gap:34px}
+.nav a.item{font:400 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--paper);text-decoration:none;padding:8px 0}
+.nav a.item:hover,.nav a.item[aria-current]{color:var(--gold-bright)}
+
+/* product bar */
+.pbar{position:sticky;top:0;z-index:30;background:var(--walnut);border-top:1px solid var(--hairline-dark);border-bottom:1px solid var(--hairline-dark)}
+.pbar .wrap{display:flex;align-items:center;gap:40px;min-height:56px}
+.pbar .pname{font:400 17px/1 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:var(--paper)}
+.pbar ul{display:flex;gap:30px}
+.pbar ul a{font:400 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--d-body);text-decoration:none;display:inline-block;padding:10px 0}
+.pbar ul a:hover{color:var(--gold-bright)}
+.pbar .act{margin-left:auto;display:flex;align-items:center;gap:22px}
+.pbar .pprice{font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-bright);white-space:nowrap}
+
+/* name band */
+.band{min-height:320px;display:flex;flex-direction:column;justify-content:space-between;padding-top:44px;padding-bottom:34px}
+.band-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px 32px;flex-wrap:wrap}
+.band-top .pos{font:italic 400 19px/1.4 var(--text);color:var(--d-sub)}
+.pname-xl{font:400 clamp(38px,11.2vw,160px)/.86 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--paper);margin-top:40px;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+  .pname-xl{animation:rise .9s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+
+/* placeholder panels */
+.ph{position:relative;background:var(--walnut-2);border:1px solid var(--hairline-dark);overflow:hidden}
+.ph .ghost{position:absolute;inset:0;width:100%;height:100%}
+.ph .ghost *{fill:none;stroke:var(--hairline-dark);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.ph-cap{position:absolute;left:24px;right:24px;bottom:20px;font:400 10.5px/1.7 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--d-cap)}
+.ph-cap b{font-weight:400;color:var(--gold-bright)}
+.wide{width:100%;aspect-ratio:16/10;max-height:78vh;min-height:380px;border-width:1px 0}
+.wide .ph-cap{left:64px;right:64px;bottom:26px}
+
+/* action strip */
+.action{border-bottom:1px solid var(--hairline-dark)}
+.action .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:56px;min-height:112px;padding-top:22px;padding-bottom:22px}
+.a-price .k,.fig .k{display:block;font:400 10px/1.5 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--d-cap)}
+.a-price .v{display:block;font:400 22px/1.2 var(--mono);letter-spacing:.04em;color:var(--paper);margin-top:4px;white-space:nowrap}
+.a-price .v small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--d-body);margin-left:6px}
+.figs{display:grid;grid-template-columns:auto auto auto;justify-content:center}
+.fig{padding:2px 36px;border-left:1px solid var(--hairline-dark)}
+.fig:last-child{border-right:1px solid var(--hairline-dark)}
+.fig .v{display:block;font:500 34px/1.1 var(--serif);color:var(--paper);white-space:nowrap}
+.fig .k{margin-top:5px}
+
+/* sections */
+.sec{padding:120px 0;border-top:1px solid var(--hairline-dark)}
+.sec.first{border-top:0}
+.sec-head .eyebrow{margin-bottom:16px}
+
+/* overview */
+.ov-text{grid-column:1 / span 5;align-self:center}
+.ov-text .lede{font:300 22px/1.62 var(--text);color:var(--d-strong);margin-top:30px;max-width:34ch}
+.ov-fig{grid-column:7 / span 6;aspect-ratio:4/3}
+
+/* easy to drive */
+.ed-h{grid-column:1 / span 5}
+.ed-body{grid-column:7 / span 6}
+.ed-body p{font-size:18px;max-width:56ch}
+.ed-body .fr{margin-top:36px;padding-top:26px;border-top:1px solid var(--hairline-dark)}
+.ed-body .fr .k{display:block;font:400 10.5px/1.5 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--d-cap);margin-bottom:10px}
+.ed-body .fr .confirm{margin-left:4px}
+
+/* design */
+.plate-d{grid-column:1 / span 7;background:var(--walnut-2);border:1px solid var(--hairline-dark);padding:34px 34px 22px}
+.plate-d svg{width:100%;height:auto;max-width:640px;margin:0 auto}
+.draw .s{fill:none;stroke:var(--d-strong);stroke-width:2;vector-effect:non-scaling-stroke}
+.draw .d{fill:none;stroke:var(--d-strong);stroke-width:1.5;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}
+.draw .g{fill:none;stroke:var(--d-cap);stroke-width:1.25;vector-effect:non-scaling-stroke}
+.draw .l{fill:none;stroke:var(--gold-bright);stroke-width:1.25;vector-effect:non-scaling-stroke}
+.draw .m{fill:var(--walnut-2);stroke:var(--gold-bright);stroke-width:1.25;vector-effect:non-scaling-stroke}
+.draw .dot{fill:var(--gold-bright)}
+.draw text{font:400 19px var(--mono);fill:var(--gold-bright);text-anchor:middle}
+.figcap{font:400 10.5px/1.7 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--d-cap);margin-top:22px;text-align:center}
+.figcap b{font-weight:400;color:var(--gold-bright)}
+.notes{grid-column:9 / span 4;align-self:center}
+.notes li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:22px 0;border-top:1px solid var(--hairline-dark)}
+.notes li:last-child{border-bottom:1px solid var(--hairline-dark)}
+.notes .n{font:400 13px/1.9 var(--mono);color:var(--gold-bright);letter-spacing:.1em}
+.notes p{font-size:18px;line-height:1.62}
+.notes p strong{font-weight:400;color:var(--paper)}
+.design-head{margin-bottom:56px}
+
+/* specifications: paper */
+.paper{background:var(--paper);color:var(--ink);border-top:0}
+.spec-label{grid-column:1 / span 2;justify-self:start}
+.spec-label h2{writing-mode:vertical-rl;transform:rotate(180deg);font:400 clamp(72px,6.6vw,100px)/.9 var(--serif);color:var(--ink);letter-spacing:.01em;white-space:nowrap}
+.spec-main{grid-column:4 / span 8}
+.hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--hairline)}
+.hl li{padding:22px 0 20px 24px;border-left:1px solid var(--hairline)}
+.hl li:first-child{padding-left:0;border-left:0}
+.hl .v{display:block;font:500 clamp(30px,4.6vw,64px)/1 var(--serif);color:var(--ink);white-space:nowrap}
+.hl .k{display:block;font:400 11px/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-top:10px}
+.plate-p{background:var(--paper-2);border:1px solid var(--hairline);padding:34px 26px 20px;margin:56px 0}
+.trip{display:grid;grid-template-columns:310fr 210fr 310fr;column-gap:12px;align-items:end}
+.trip svg{width:100%;height:auto}
+.trip .v-name{font:400 10.5px/1.5 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);text-align:center;margin-top:6px}
+.pdraw .s{fill:none;stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.pdraw .d{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.pdraw .g{fill:none;stroke:var(--ink-soft);stroke-width:1;vector-effect:non-scaling-stroke}
+.pdraw text{font:400 14px var(--mono);fill:var(--ink-soft);text-anchor:middle;letter-spacing:.06em}
+.plate-p .figcap{color:var(--ink-soft);border-top:1px solid var(--hairline);padding-top:16px}
+.plate-p .figcap b{color:var(--gold)}
+.ledger{border-bottom:2px solid var(--ink)}
+.ledger div{display:grid;grid-template-columns:40% 60%;align-items:baseline;min-height:50px;padding:13px 0 12px;border-top:1px solid var(--hairline)}
+.ledger div:first-child{border-top:1px solid var(--ink)}
+.ledger dt{font:400 11.5px/1.6 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);padding-right:16px}
+.ledger dd{font:400 17px/1.5 var(--text);color:var(--ink)}
+.ledger-h{font:400 11px/1.6 var(--mono);letter-spacing:.32em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px}
+
+/* closing */
+.close-h{grid-column:1 / span 7;font:400 clamp(44px,7vw,104px)/.98 var(--serif);color:var(--paper);align-self:end}
+.close-body{grid-column:9 / span 4;align-self:end}
+.close-body .cp{font:400 22px/1.2 var(--mono);letter-spacing:.04em;color:var(--paper)}
+.close-body .cp small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--d-body);margin-left:6px}
+.close-body p.where{margin:22px 0 30px;padding-top:22px;border-top:1px solid var(--hairline-dark);font-size:18px}
+
+/* footer */
+.foot{border-top:1px solid var(--hairline-dark);padding:72px 0 56px}
+.foot .tag{font:italic 400 22px/1.4 var(--serif);color:var(--d-sub);margin:26px 0 40px}
+.foot ul.contact{display:flex;flex-wrap:wrap;gap:8px 34px;font:400 11px/1.8 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--d-body);padding:22px 0;border-top:1px solid var(--hairline-dark);border-bottom:1px solid var(--hairline-dark)}
+.foot ul.contact a{text-decoration:none}
+.foot ul.contact a:hover{color:var(--gold-bright)}
+.foot ul.small{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font:400 10.5px/1.8 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--d-cap)}
+.foot ul.small a{text-decoration:none}
+.foot ul.small a:hover{color:var(--paper)}
+
+/* mobile bottom bar */
+.bbar{display:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1240px){
+  .action .wrap{grid-template-columns:1fr auto;row-gap:24px}
+  .figs{grid-column:1 / -1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;border-top:1px solid var(--hairline-dark);padding-top:22px}
+  .fig:first-child{border-left:0;padding-left:0}
+  .fig:last-child{border-right:0}
+  .pbar .pprice{display:none}
+  .notes{grid-column:8 / span 5}
+  .plate-d{grid-column:1 / span 7}
+  .close-body{grid-column:8 / span 5}
+}
+@media (max-width:1000px){
+  .wrap{padding:0 32px}
+  .sec{padding:88px 0}
+  .nav,.nav ul{gap:22px}
+  .pbar .wrap{gap:26px}
+  .pbar ul{gap:20px}
+  .wide .ph-cap{left:32px;right:32px}
+  .ov-text,.ov-fig,.ed-h,.ed-body,.plate-d,.notes,.close-h,.close-body{grid-column:1 / -1}
+  .ov-fig{margin-top:44px}
+  .ed-body{margin-top:28px}
+  .notes{margin-top:36px}
+  .close-body{margin-top:36px;max-width:520px}
+  .spec-label,.spec-main{grid-column:1 / -1}
+  .spec-label{justify-self:stretch;margin-bottom:36px}
+  .spec-label h2{writing-mode:horizontal-tb;transform:none;font-size:40px;line-height:1.1;padding-bottom:16px;border-bottom:1px solid var(--hairline);white-space:normal}
+}
+@media (max-width:760px){
+  body{padding-bottom:56px}
+  html{scroll-padding-top:60px}
+  .site-head .wrap{flex-wrap:wrap;gap:16px 16px;padding-top:18px;padding-bottom:8px}
+  .wordmark{font-size:13px;letter-spacing:.28em;order:1}
+  .nav{display:contents}
+  .nav .btn{order:2}
+  .nav ul{order:3;width:100%;justify-content:space-between;gap:10px;border-top:1px solid var(--hairline-dark);padding-top:8px}
+  .nav a.item{font-size:10.5px;letter-spacing:.18em;display:inline-block;padding:10px 0}
+  .pbar .pname,.pbar .act{display:none}
+  .pbar .wrap{min-height:48px}
+  .pbar ul{width:100%;justify-content:space-between;gap:8px}
+  .pbar ul a{font-size:10px;letter-spacing:.14em;padding:12px 0}
+  .band{min-height:140px;padding-top:26px;padding-bottom:22px}
+  .band-top{flex-direction:column;gap:6px}
+  .band-top .pos{font-size:17px;order:2}
+  .pname-xl{margin-top:22px}
+  .wide{aspect-ratio:4/5;max-height:none;min-height:0}
+  .wide .ph-cap{left:20px;right:20px;bottom:16px}
+  .action .wrap{grid-template-columns:1fr;row-gap:18px;padding-top:20px;padding-bottom:24px}
+  .figs{grid-row:auto;grid-template-columns:1fr 1.05fr 1.75fr;padding-top:16px}
+  .fig{padding:0 0 0 12px}
+  .fig .v{font-size:21px}
+  .fig .k{font-size:9px;letter-spacing:.12em}
+  .action .btn{display:block}
+  .bbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;height:56px;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;background:var(--walnut);border-top:1px solid var(--hairline-dark)}
+  .bbar .bp{font:400 14px/1.2 var(--mono);letter-spacing:.04em;color:var(--paper);white-space:nowrap}
+  .bbar .bp small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--d-body);margin-left:4px}
+  .bbar .btn{padding:11px 18px 10px}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  .sec{padding:64px 0}
+  .design-head{margin-bottom:32px}
+  .ov-text .lede{font-size:20px;max-width:none}
+  .plate-d{padding:18px 12px 14px}
+  .notes li{grid-template-columns:36px minmax(0,1fr);padding:18px 0}
+  .hl li{padding:16px 0 14px 12px}
+  .hl .k{font-size:9.5px;letter-spacing:.12em}
+  .plate-p{padding:20px 14px 14px;margin:40px 0}
+  .trip{grid-template-columns:210fr 310fr;row-gap:20px}
+  .trip .v-front{grid-column:1 / -1;max-width:280px;width:100%;justify-self:center}
+  .ledger div{grid-template-columns:1fr;row-gap:4px;padding:14px 0 13px}
+  .close-body .btn{display:block}
+  .foot{padding:56px 0 48px}
+}
+</style>
+</head>
+<body>
+
+<div class="strip" role="note" aria-label="Internal mock-up notice">
+  <div class="wrap">
+    <span>Direction B · The Listening Room · Mock-up, not for publication</span>
+    <span><a href="home.html">home.html</a><a href="praetoria.html">praetoria.html</a><a href="../index.html">../index.html</a></span>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="home.html">Alexandria Audio</a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a class="item" href="praetoria.html" aria-current="page">Speakers</a></li>
+        <li><a class="item" href="#">Gravitas</a></li>
+        <li><a class="item" href="#">Story</a></li>
+        <li><a class="item" href="#">Hear it</a></li>
+      </ul>
+      <a class="btn btn-s" href="https://wa.me/6282147707279">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="pbar" aria-label="Praetoria sections">
+  <div class="wrap">
+    <span class="pname">Praetoria</span>
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#design">Design</a></li>
+      <li><a href="#specifications">Specifications</a></li>
+      <li><a href="#price">Price</a></li>
+    </ul>
+    <div class="act">
+      <span class="pprice">US$22,800 the pair</span>
+      <a class="btn btn-s" href="https://wa.me/6282147707279">WhatsApp</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<div class="wrap band">
+  <div class="band-top">
+    <p class="eyebrow">Alexandria Audio · Horn-loaded floorstander</p>
+    <p class="pos">Horn ease without horn sins.</p>
+  </div>
+  <h1 class="pname-xl">Praetoria</h1>
+</div>
+
+<!-- IMAGE SLOT img-hero. Swap for: <img id="img-hero" class="wide" src="..." width="2880" height="1800" alt="..." style="object-fit:cover"> (16:10 desktop, 4:5 crop on mobile). -->
+<figure class="wide" id="img-hero" style="margin:0;background:#221a10"><img src="https://static.wixstatic.com/media/0b33f6_700d8852bfe240b79581ca63a7786aab~mv2.png/v1/fill/w_1013,h_1800,al_c,q_90/praetoria.png" width="1013" height="1800" alt="Alexandria Audio Praetoria loudspeaker in black finish" style="display:block;width:100%;height:100%;object-fit:contain"></figure>
+
+<section class="action" aria-label="Price, key figures and demo request">
+  <div class="wrap">
+    <p class="a-price"><span class="k">Price</span><span class="v">US$22,800<small>the pair</small></span></p>
+    <ul class="figs">
+      <li class="fig"><span class="v">96 dB</span><span class="k">Sensitivity</span></li>
+      <li class="fig"><span class="v">8 Ω</span><span class="k">Nominal</span></li>
+      <li class="fig"><span class="v">30 Hz – 20 kHz</span><span class="k">Frequency range</span></li>
+    </ul>
+    <a class="btn" href="https://wa.me/6282147707279">Request a demo on WhatsApp</a>
+  </div>
+</section>
+
+<section class="sec first" id="overview" aria-labelledby="ov-h">
+  <div class="wrap grid">
+    <div class="ov-text">
+      <div class="sec-head">
+        <p class="eyebrow">Overview</p>
+        <h2 class="h2" id="ov-h">Horn ease without horn sins.</h2>
+      </div>
+      <p class="lede">The Praetoria asks nothing unusual of your amplifier and little of your room: 96 dB of sensitivity, an 8-ohm load that dips to 6.3 only once, and a horn chosen for what it refuses to do. Honk.</p>
+    </div>
+    <!-- IMAGE SLOT img-macro. Swap for: <img id="img-macro" src="..." width="2000" height="1500" alt="..."> (tight crop of the same photograph). -->
+    <figure class="ph ov-fig" id="img-macro" role="img" data-width="2000" data-height="1500" aria-label="Placeholder: photograph required. Praetoria, macro crop of the horn mouth.">
+      <svg class="ghost" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect x="60" y="100" width="680" height="320"/>
+        <rect x="170" y="160" width="460" height="200"/>
+        <rect x="330" y="225" width="140" height="70"/>
+        <path d="M60 100L330 225M740 100L470 225M60 420L330 295M740 420L470 295"/>
+        <circle cx="400" cy="990" r="440"/>
+      </svg>
+      <figcaption class="ph-cap"><b>img-macro</b> · Photography required · Praetoria, macro, horn mouth · 4:3</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="design" aria-labelledby="de-h">
+  <div class="wrap">
+    <div class="sec-head design-head">
+      <p class="eyebrow">Design</p>
+      <h2 class="h2" id="de-h">Design notes</h2>
+    </div>
+    <div class="grid">
+      <figure class="plate-d">
+        <svg class="draw" viewBox="0 0 640 560" role="img" aria-label="Line drawing of the Praetoria in front and side elevation, with four numbered callouts: 1 horn, 2 15-inch cone, 3 cabinet panels, 4 bottom port. Schematic, not to scale.">
+          <!-- ground -->
+          <path class="g" d="M20 520H620"/>
+          <!-- front elevation -->
+          <rect class="s" x="90" y="60" width="240" height="446"/>
+          <path class="s" d="M100 506v14h24v-14M296 506v14h24v-14"/>
+          <rect class="s" x="120" y="90" width="180" height="90"/>
+          <rect class="s" x="150" y="110" width="120" height="50"/>
+          <rect class="s" x="195" y="127" width="30" height="16"/>
+          <path class="s" d="M120 90L150 110M300 90L270 110M120 180L150 160M300 180L270 160M150 110L195 127M270 110L225 127M150 160L195 143M270 160L225 143"/>
+          <circle class="s" cx="210" cy="360" r="76"/>
+          <circle class="s" cx="210" cy="360" r="66"/>
+          <circle class="s" cx="210" cy="360" r="20"/>
+          <!-- side elevation, front face to the left -->
+          <rect class="s" x="410" y="60" width="136" height="446"/>
+          <path class="s" d="M418 506v14h20v-14M518 506v14h20v-14"/>
+          <path class="d" d="M410 90L490 127M410 180L490 143M490 121h26v28h-26z"/>
+          <path class="d" d="M410 284L462 340M410 436L462 380M462 336h24v48h-24z"/>
+          <path class="d" d="M462 506v-42h52v42"/>
+          <path class="g" d="M476 528v14M488 528v14M500 528v14"/>
+          <!-- callouts -->
+          <path class="l" d="M57 135H120"/><circle class="dot" cx="120" cy="135" r="3"/>
+          <circle class="m" cx="40" cy="135" r="17"/><text x="40" y="141.5">1</text>
+          <path class="l" d="M57 360H134"/><circle class="dot" cx="134" cy="360" r="3"/>
+          <circle class="m" cx="40" cy="360" r="17"/><text x="40" y="366.5">2</text>
+          <path class="l" d="M583 250H528"/><circle class="dot" cx="528" cy="250" r="3"/>
+          <circle class="m" cx="600" cy="250" r="17"/><text x="600" y="256.5">3</text>
+          <path class="l" d="M583 484H514"/><circle class="dot" cx="514" cy="484" r="3"/>
+          <circle class="m" cx="600" cy="484" r="17"/><text x="600" y="490.5">4</text>
+        </svg>
+        <figcaption class="figcap"><b>Fig. I</b> · Praetoria, front and side elevations · Schematic, not to scale</figcaption>
+      </figure>
+      <ol class="notes">
+        <li><span class="n">1</span><p>Horn with a 1-inch neodymium compression driver, crossed over at 900 Hz.</p></li>
+        <li><span class="n">2</span><p>15-inch low-mass, high-rigidity paper cone with a neodymium motor.</p></li>
+        <li><span class="n">3</span><p><strong>Managed Resonance:</strong> each panel is given a different resonance, so no single one is left to dominate. A principle of construction, not a measurement.</p></li>
+        <li><span class="n">4</span><p>Bottom port, so the wall behind matters less.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="ed-h">
+  <div class="wrap grid">
+    <div class="ed-h">
+      <p class="eyebrow" style="margin-bottom:16px">Amplifier and room</p>
+      <h2 class="h2" id="ed-h">Easy to drive, easy to place</h2>
+    </div>
+    <div class="ed-body">
+      <p>The load never fights the amplifier: the impedance holds at 8 ohms, dipping to 6.3 only at 115 Hz. Valve amplifiers of modest power are welcome. Placement is forgiving rather than fussy; the room still counts.</p>
+      <div class="fr">
+        <span class="k">Full range</span>
+        <p>For rooms and listeners that want the lowest octave carried with the same ease, the Praetoria is partnered with Gravitas, a bass system installed and tuned in the room as a service. <span class="confirm">Confirm · Gravitas details</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper" id="specifications" aria-labelledby="sp-h">
+  <div class="wrap grid">
+    <div class="spec-label"><h2 id="sp-h">Specifications</h2></div>
+    <div class="spec-main">
+
+      <ul class="hl">
+        <li><span class="v">96 dB</span><span class="k">Sensitivity</span></li>
+        <li><span class="v">114 dB</span><span class="k">Maximum output</span></li>
+        <li><span class="v">72 kg</span><span class="k">Weight</span></li>
+      </ul>
+
+      <figure class="plate-p">
+        <div class="trip">
+          <div class="v-front">
+            <svg class="pdraw" viewBox="0 0 310 550" role="img" aria-label="Front elevation of the Praetoria: 600 mm wide, 1150 mm high. Schematic, not to scale.">
+              <path class="g" d="M10 487H300"/>
+              <rect class="s" x="30" y="50" width="228" height="425"/>
+              <path class="s" d="M40 475v12h22v-12M226 475v12h22v-12"/>
+              <rect class="s" x="58.5" y="78" width="171" height="86"/>
+              <rect class="s" x="87" y="97" width="114" height="48"/>
+              <rect class="s" x="130" y="113" width="28" height="16"/>
+              <path class="s" d="M58.5 78L87 97M229.5 78L201 97M58.5 164L87 145M229.5 164L201 145M87 97L130 113M201 97L158 113M87 145L130 129M201 145L158 129"/>
+              <circle class="s" cx="144" cy="335" r="72.4"/>
+              <circle class="s" cx="144" cy="335" r="63"/>
+              <circle class="s" cx="144" cy="335" r="19"/>
+              <!-- width -->
+              <path class="g" d="M30 506v14M258 506v14M30 513H258"/>
+              <text x="144" y="536">600</text>
+              <!-- height -->
+              <path class="g" d="M271 50h14M271 487h14M278 50V487"/>
+              <text transform="translate(298 268) rotate(-90)">1150</text>
+            </svg>
+            <p class="v-name">Front</p>
+          </div>
+          <div class="v-side">
+            <svg class="pdraw" viewBox="0 0 210 550" role="img" aria-label="Side elevation of the Praetoria: 340 mm deep. Schematic, not to scale.">
+              <path class="g" d="M10 487H200"/>
+              <rect class="s" x="40" y="50" width="129" height="425"/>
+              <path class="s" d="M48 475v12h18v-12M143 475v12h18v-12"/>
+              <path class="d" d="M40 78L116 113M40 164L116 129M116 108h24v26h-24z"/>
+              <path class="d" d="M40 262.6L90 316M40 407.4L90 354M90 312h22v46h-22z"/>
+              <path class="d" d="M90 475v-40h50v40"/>
+              <path class="g" d="M40 506v14M169 506v14M40 513H169"/>
+              <text x="104.5" y="536">340</text>
+            </svg>
+            <p class="v-name">Side</p>
+          </div>
+          <div class="v-plan">
+            <svg class="pdraw" viewBox="0 0 310 550" role="img" aria-label="Plan view of the Praetoria: 600 mm wide by 340 mm deep. Schematic, not to scale.">
+              <path class="g" d="M10 487H300"/>
+              <rect class="s" x="30" y="346" width="228" height="129"/>
+              <path class="d" d="M58.5 475v-30h171v30"/>
+              <path class="g" d="M144 330V487"/>
+              <path class="g" d="M30 506v14M258 506v14M30 513H258"/>
+              <text x="144" y="536">600</text>
+              <path class="g" d="M271 346h14M271 475h14M278 346V475"/>
+              <text transform="translate(298 410.5) rotate(-90)">340</text>
+            </svg>
+            <p class="v-name">Plan, front edge below</p>
+          </div>
+        </div>
+        <figcaption class="figcap"><b>Fig. II</b> · Praetoria, elevations and plan, dimensions in mm · Schematic, not to scale</figcaption>
+      </figure>
+
+      <p class="ledger-h">Ledger</p>
+      <dl class="ledger">
+        <div><dt>Design</dt><dd>2-way, horn-loaded, bottom-ported</dd></div>
+        <div><dt>Bass driver</dt><dd>15-inch neodymium, low-mass high-rigidity paper cone</dd></div>
+        <div><dt>High-frequency driver</dt><dd>1-inch neodymium compression driver</dd></div>
+        <div><dt>Crossover</dt><dd>900 Hz</dd></div>
+        <div><dt>Sensitivity</dt><dd>96 dB</dd></div>
+        <div><dt>Impedance</dt><dd>8 Ω nominal, minimum 6.3 Ω at 115 Hz</dd></div>
+        <div><dt>Frequency range</dt><dd>30 Hz – 20 kHz</dd></div>
+        <div><dt>Maximum output</dt><dd>114 dB</dd></div>
+        <div><dt>Dimensions (W × H × D)</dt><dd>600 × 1150 × 340 mm</dd></div>
+        <div><dt>Weight</dt><dd>72 kg</dd></div>
+        <div><dt>Finishes</dt><dd><span class="confirm">Confirm · finishes</span></dd></div>
+        <div><dt>Warranty</dt><dd><span class="confirm">Confirm · warranty</span></dd></div>
+      </dl>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec first" id="price" aria-labelledby="cl-h">
+  <div class="wrap grid">
+    <h2 class="close-h" id="cl-h">Hear the Praetoria</h2>
+    <div class="close-body">
+      <p class="cp">US$22,800<small>the pair</small></p>
+      <p class="where">In room 334 at Hi-End Asia Singapore, 17–19 December 2026, or by appointment in Bali, Singapore and Malaysia.</p>
+      <a class="btn" href="https://wa.me/6282147707279">Request a demo on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="wordmark" href="home.html">Alexandria Audio</a>
+    <p class="tag">Heartfelt Musical Experience… as Intended.</p>
+    <ul class="contact">
+      <li>Bali, Indonesia</li>
+      <li><a href="https://wa.me/6282147707279">WhatsApp +62 821 4770 7279</a></li>
+      <li><a href="mailto:info@alexandriaaudio.com">info@alexandriaaudio.com</a></li>
+      <li><a href="#">Instagram @alexandriaaudio</a></li>
+    </ul>
+    <ul class="small">
+      <li><a href="#">Reviews</a></li>
+      <li><a href="#">Journal</a></li>
+      <li><a href="#">Owner support</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="bbar" role="region" aria-label="Price and demo request">
+  <span class="bp">US$22,800<small>the pair</small></span>
+  <a class="btn btn-s" href="https://wa.me/6282147707279">WhatsApp</a>
+</div>
+
+</body>
+</html>

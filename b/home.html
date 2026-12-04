@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alexandria Audio · Direction B · The Listening Room · Home (mock-up)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --walnut:#161009; --walnut-2:#221a10; --paper:#f6f1e6; --paper-2:#efe7d6;
+  --ink:#2b2318; --ink-soft:#5a4d3b; --gold:#b3893a; --gold-bright:#d4aa5a;
+  --hairline:#d9cdb4; --hairline-dark:#3a2f1c;
+  --d-body:#cabfa3; --d-strong:#e8dfc8; --d-cap:#9b8a63; --d-sub:#cdbf9f;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --text:'Spectral',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--walnut);color:var(--d-body);font:400 18px/1.7 var(--text)}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+:focus-visible{outline:1px solid var(--gold-bright);outline-offset:2px}
+.paper :focus-visible{outline-color:var(--gold)}
+
+.wrap{max-width:1408px;margin:0 auto;padding:0 64px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+
+/* utility type */
+.mono{font-family:var(--mono);text-transform:uppercase}
+.eyebrow{font:400 11px/1.6 var(--mono);letter-spacing:.32em;text-transform:uppercase;color:var(--gold-bright)}
+.h2{font:500 clamp(34px,4.2vw,54px)/1.08 var(--serif);color:var(--paper);letter-spacing:.005em}
+.rule{display:block;width:64px;height:1px;background:var(--gold-bright);border:0;margin:0}
+.confirm{display:inline-block;font:400 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-bright);border:1px solid var(--gold-bright);padding:5px 7px 4px;vertical-align:middle;white-space:nowrap}
+.tlink{font:400 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--paper);text-decoration:none;border-bottom:1px solid var(--gold-bright);padding-bottom:6px;display:inline-block}
+.tlink:hover{color:var(--gold-bright)}
+.btn{display:inline-block;font:400 11px/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;text-align:center;text-decoration:none;color:var(--paper);background:transparent;border:1px solid var(--gold-bright);padding:17px 26px 16px}
+.btn:hover{background:var(--walnut-2);color:var(--gold-bright)}
+.btn-s{padding:10px 14px 9px;font-size:10.5px;letter-spacing:.18em}
+
+/* internal strip */
+.strip{background:var(--walnut-2);border-bottom:1px solid var(--hairline-dark);font:400 10px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--d-cap)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+.strip a{color:var(--d-strong);text-decoration:none;border-bottom:1px solid var(--hairline-dark);margin-left:16px}
+.strip a:first-child{margin-left:0}
+
+/* show banner */
+.show{border-bottom:1px solid var(--hairline-dark);font:400 11px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--d-strong)}
+.show .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding-top:11px;padding-bottom:11px}
+.show a{color:var(--gold-bright);text-decoration:none;border-bottom:1px solid var(--gold-bright);padding-bottom:1px}
+.show .push{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+
+/* header */
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:24px;padding-bottom:22px}
+.site-head{border-bottom:1px solid var(--hairline-dark)}
+.wordmark{font:400 15px/1 var(--serif);letter-spacing:.42em;text-transform:uppercase;color:var(--gold-bright);text-decoration:none;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:34px}
+.nav ul{display:flex;gap:34px}
+.nav a.item{font:400 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--paper);text-decoration:none;padding:8px 0}
+.nav a.item:hover{color:var(--gold-bright)}
+
+/* placeholder panels */
+.ph{position:relative;background:var(--walnut-2);border:1px solid var(--hairline-dark);overflow:hidden}
+.ph .ghost{position:absolute;inset:0;width:100%;height:100%}
+.ph .ghost *{fill:none;stroke:var(--hairline-dark);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.ph-cap{position:absolute;left:24px;right:24px;bottom:20px;font:400 10.5px/1.7 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--d-cap)}
+.ph-cap b{font-weight:400;color:var(--gold-bright)}
+
+/* hero */
+.stage{position:relative;display:flex;flex-direction:column;min-height:clamp(700px,90vh,1100px)}
+.stage .hero-img{position:absolute;inset:0;border-width:0 0 1px 0}
+.stage .site-head,.stage .hero-body{position:relative;z-index:1}
+.stage .hero-img .ph-cap{left:64px;right:auto;top:132px;bottom:auto;max-width:330px}
+.hero-body{margin-top:auto;padding:200px 0 64px}
+.hero-body .grid{align-items:end}
+.hero-h1{grid-column:1 / span 8;font:500 clamp(40px,5.6vw,80px)/1.02 var(--serif);color:var(--paper);letter-spacing:-.005em;text-wrap:balance}
+.hero-aside{grid-column:9 / span 4;padding-bottom:6px}
+.hero-aside p.sub{font:400 18px/1.62 var(--text);color:var(--d-sub)}
+.hero-aside p.price{font:400 12px/1.6 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-bright);margin:22px 0 24px;padding-top:18px;border-top:1px solid var(--hairline-dark)}
+@media (prefers-reduced-motion:no-preference){
+  .hero-h1{animation:rise .9s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+
+/* sections */
+.sec{padding:120px 0;border-top:1px solid var(--hairline-dark)}
+.sec-head{margin-bottom:56px}
+.sec-head .eyebrow{margin-bottom:16px}
+
+/* statement */
+.statement{min-height:460px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 24px}
+.statement p{font:500 clamp(28px,3.3vw,44px)/1.15 var(--serif);color:var(--paper);margin-top:30px}
+
+/* flagship */
+.flag .ph{grid-column:1 / span 7;aspect-ratio:4/5}
+.flag-text{grid-column:9 / span 4;align-self:end;padding-bottom:4px}
+.flag-name{font:400 clamp(36px,4.6vw,68px)/1 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--paper);margin:18px 0 26px}
+.flag-text p.line{font:300 20px/1.6 var(--text);color:var(--d-strong);max-width:30ch}
+.facts{margin:34px 0 36px;border-top:1px solid var(--hairline-dark)}
+.facts div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0 13px;border-bottom:1px solid var(--hairline-dark)}
+.facts dt{font:400 11px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--d-cap)}
+.facts dd{font:400 14px/1.4 var(--mono);letter-spacing:.06em;color:var(--paper)}
+
+/* range */
+.range{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.tile{display:block;text-decoration:none;color:inherit}
+.tile .plate{background:var(--walnut-2);border:1px solid var(--hairline-dark);aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center;padding:18px 18px 16px}
+.tile .plate svg{width:100%;height:100%}
+.tile:hover .plate{border-color:var(--d-cap)}
+.draw .s{fill:none;stroke:var(--d-strong);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:miter}
+.draw .g{fill:none;stroke:var(--d-cap);stroke-width:1.25;vector-effect:non-scaling-stroke}
+.tile .name{font:400 12px/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--paper);margin-top:20px}
+.tile .meta{display:flex;flex-wrap:wrap;gap:2px 16px;font:400 12.5px/1.6 var(--mono);letter-spacing:.06em;margin-top:8px;padding-bottom:14px;border-bottom:1px solid var(--hairline-dark)}
+.tile .meta .p{color:var(--gold-bright)}
+.tile .meta .d{color:var(--d-cap)}
+.tile .line{font:400 17px/1.6 var(--text);color:var(--d-body);margin-top:14px}
+.tile .confirm{margin-top:12px}
+.figcap{font:400 10.5px/1.7 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--d-cap);margin-top:28px}
+.figcap b{font-weight:400;color:var(--gold-bright)}
+
+/* easy to live with */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.three li{border-top:1px solid var(--hairline-dark);padding-top:22px}
+.three .n{font:400 11px/1 var(--mono);letter-spacing:.2em;color:var(--gold-bright)}
+.three h3{font:500 30px/1.15 var(--serif);color:var(--paper);margin:18px 0 12px}
+.three p{font-size:18px;max-width:36ch}
+
+/* paper band */
+.paper{background:var(--paper);color:var(--ink);border-top:0}
+.paper .eyebrow{color:var(--ink-soft)}
+.paper .rule{background:var(--gold);margin-bottom:22px}
+.story-side{grid-column:1 / span 4}
+.story-side p.where{font:400 11px/1.9 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-top:18px}
+.story-main{grid-column:5 / span 8}
+.story-main .lede{font:500 clamp(30px,3.5vw,48px)/1.1 var(--serif);color:var(--ink);max-width:20ch}
+.story-main p.body{font:400 19px/1.72 var(--text);max-width:58ch;margin:30px 0 34px}
+.paper .tlink{color:var(--ink);border-bottom-color:var(--gold)}
+.paper .tlink:hover{color:var(--ink-soft)}
+
+/* reviews */
+.rev-h{font:500 clamp(26px,2.6vw,36px)/1.15 var(--serif);color:var(--paper);max-width:26ch}
+.rev-big{grid-column:1 / span 8;border-left:2px solid var(--gold-bright);padding-left:32px}
+.rev-big q,.rev-small q{quotes:"\201C" "\201D";font-family:var(--serif);font-style:italic;color:var(--d-strong);display:block}
+.rev-big q{font-size:clamp(32px,3.6vw,50px);line-height:1.12;max-width:17ch}
+.attr{font:400 11px/1.7 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--d-cap);margin-top:20px;display:block}
+.rev-small{grid-column:9 / span 4;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.rev-small blockquote{border-top:1px solid var(--hairline-dark);padding-top:20px}
+.rev-small q{font-size:25px;line-height:1.25}
+.rev-foot{margin-top:56px}
+
+/* hear it */
+.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:48px}
+.places li{border-top:1px solid var(--hairline-dark);padding-top:18px}
+.places .c{font:400 11px/1.4 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--gold-bright)}
+.places .w{font:500 30px/1.2 var(--serif);color:var(--paper);margin-top:10px}
+.hear-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px}
+.hear-foot p{font:300 21px/1.5 var(--text);color:var(--d-strong)}
+
+/* footer */
+.foot{border-top:1px solid var(--hairline-dark);padding:72px 0 56px}
+.foot .tag{font:italic 400 22px/1.4 var(--serif);color:var(--d-sub);margin:26px 0 40px}
+.foot ul.contact{display:flex;flex-wrap:wrap;gap:8px 34px;font:400 11px/1.8 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--d-body);padding:22px 0;border-top:1px solid var(--hairline-dark);border-bottom:1px solid var(--hairline-dark)}
+.foot ul.contact a{text-decoration:none}
+.foot ul.contact a:hover{color:var(--gold-bright)}
+.foot ul.small{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font:400 10.5px/1.8 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--d-cap)}
+.foot ul.small a{text-decoration:none}
+.foot ul.small a:hover{color:var(--paper)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .hero-h1{grid-column:1 / span 7}
+  .hero-aside{grid-column:8 / span 5}
+  .flag-text{grid-column:8 / span 5}
+  .range{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:56px}
+  .tile .plate{aspect-ratio:5/4}
+}
+@media (max-width:1000px){
+  .wrap{padding:0 32px}
+  .sec{padding:88px 0}
+  .stage .hero-img .ph-cap{left:32px}
+  .nav,.nav ul{gap:22px}
+}
+@media (max-width:860px){
+  .stage{min-height:0}
+  .stage .hero-img{position:relative;inset:auto;aspect-ratio:4/5;width:100%;max-height:78vh}
+  .stage .hero-img .ph-cap{left:20px;right:20px;top:auto;bottom:16px;max-width:none;text-align:left}
+  .hero-body{margin-top:0;padding:36px 0 56px}
+  .hero-h1,.hero-aside{grid-column:1 / -1}
+  .hero-aside{margin-top:24px}
+  .hero-aside .btn{display:block}
+  .site-head .wrap{flex-wrap:wrap;gap:16px 16px;padding-top:18px;padding-bottom:14px}
+  .wordmark{font-size:13px;letter-spacing:.28em;order:1}
+  .nav{display:contents}
+  .nav .btn{order:2}
+  .nav ul{order:3;width:100%;justify-content:space-between;gap:10px;border-top:1px solid var(--hairline-dark);padding-top:8px}
+  .nav a.item{font-size:10.5px;letter-spacing:.18em;display:inline-block;padding:10px 0}
+  .flag .ph,.flag-text{grid-column:1 / -1}
+  .flag-text{margin-top:36px}
+  .three{grid-template-columns:1fr;gap:36px}
+  .three p{max-width:none}
+  .story-side,.story-main{grid-column:1 / -1}
+  .story-main{margin-top:32px}
+  .rev-big,.rev-small{grid-column:1 / -1}
+  .rev-big{padding-left:22px}
+  .rev-small{margin-top:44px}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  .sec{padding:64px 0}
+  .sec-head{margin-bottom:36px}
+  .show .push{margin-left:0}
+  .statement{min-height:280px;padding:56px 20px}
+  .range{grid-template-columns:1fr;row-gap:0}
+  .tile{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:18px;padding:22px 0;border-top:1px solid var(--hairline-dark)}
+  .tile .plate{aspect-ratio:4/5;padding:10px;align-self:start}
+  .tile .name{margin-top:0}
+  .tile .meta{border-bottom:0;padding-bottom:0}
+  .tile .line{margin-top:8px}
+  .places{grid-template-columns:1fr;gap:0;margin-bottom:36px}
+  .places li{padding:16px 0 18px}
+  .places .w{font-size:26px;margin-top:6px}
+  .hear-foot .btn{display:block;width:100%}
+  .three h3{font-size:28px}
+  .foot{padding:56px 0 48px}
+}
+</style>
+</head>
+<body>
+
+<div class="strip" role="note" aria-label="Internal mock-up notice">
+  <div class="wrap">
+    <span>Direction B · The Listening Room · Mock-up, not for publication</span>
+    <span><a href="home.html">home.html</a><a href="praetoria.html">praetoria.html</a><a href="../index.html">../index.html</a></span>
+  </div>
+</div>
+
+<aside class="show" aria-label="Show announcement">
+  <div class="wrap">
+    <span>Hi-End Asia Singapore · 17–19 December 2026 · Room 334 · Praetoria playing</span>
+    <span class="push">
+      <a href="https://wa.me/6282147707279">Book a listening slot</a>
+      <span class="confirm">Confirm · venue, hours</span>
+    </span>
+  </div>
+</aside>
+
+<div class="stage">
+  <header class="site-head">
+    <div class="wrap">
+      <a class="wordmark" href="home.html">Alexandria Audio</a>
+      <nav class="nav" aria-label="Primary">
+        <ul>
+          <li><a class="item" href="praetoria.html">Speakers</a></li>
+          <li><a class="item" href="#">Gravitas</a></li>
+          <li><a class="item" href="#">Story</a></li>
+          <li><a class="item" href="#">Hear it</a></li>
+        </ul>
+        <a class="btn btn-s" href="https://wa.me/6282147707279">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- IMAGE SLOT img-hero. Swap for: <img id="img-hero" class="hero-img" src="..." width="2880" height="1800" alt="..." style="object-fit:cover"> (desktop full bleed, mobile 4:5 crop). Source file 4,000 px or more on the long edge. -->
+  <img class="hero-img" id="img-hero" src="https://static.wixstatic.com/media/0b33f6_700d8852bfe240b79581ca63a7786aab~mv2.png" width="1688" height="3000" alt="Alexandria Audio Praetoria loudspeaker in black finish, close crop of the grille and badge" style="width:100%;height:100%;object-fit:cover;object-position:50% 62%">
+
+  <div class="hero-body">
+    <div class="wrap grid">
+      <h1 class="hero-h1">A loudspeaker you stop hearing, so the record can start.</h1>
+      <div class="hero-aside">
+        <p class="sub">High-sensitivity loudspeakers, hand-built in Bali since 2019. Easy on the amplifier, tolerant of the room, and priced in the open.</p>
+        <p class="price">From US$6,500 to US$28,800 the pair</p>
+        <a class="btn" href="https://wa.me/6282147707279">Request a demo on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<section class="statement" aria-label="Brand promise">
+  <span class="rule" aria-hidden="true"></span>
+  <p>The music, not the system.</p>
+</section>
+
+<section class="sec flag" aria-labelledby="flag-h">
+  <div class="wrap grid">
+    <!-- IMAGE SLOT img-full. Swap for: <img id="img-full" src="..." width="1600" height="2000" alt="..."> -->
+    <figure class="ph" id="img-full" style="margin:0"><img src="https://static.wixstatic.com/media/0b33f6_700d8852bfe240b79581ca63a7786aab~mv2.png/v1/fill/w_1013,h_1800,al_c,q_90/praetoria.png" width="1013" height="1800" alt="Alexandria Audio Praetoria loudspeaker in black finish" style="display:block;width:100%;height:100%;object-fit:contain"></figure>
+    <div class="flag-text">
+      <p class="eyebrow">Horn-loaded floorstander</p>
+      <h2 class="flag-name" id="flag-h">Praetoria</h2>
+      <p class="line">Horn ease without horn sins; forget the system, enjoy the music.</p>
+      <dl class="facts">
+        <div><dt>Price</dt><dd>US$22,800 the pair</dd></div>
+        <div><dt>Sensitivity</dt><dd>96 dB</dd></div>
+      </dl>
+      <a class="tlink" href="praetoria.html">View Praetoria</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="range-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Speakers</p>
+      <h2 class="h2" id="range-h">The range</h2>
+    </div>
+    <div class="range">
+
+      <a class="tile" href="#">
+        <div class="plate">
+          <svg class="draw" viewBox="0 0 200 250" role="img" aria-label="Line drawing: Alexandria Audio Monitor, front outline. Schematic, not to scale.">
+            <path class="g" d="M10 238H190"/>
+            <rect class="s" x="82.5" y="182" width="35" height="56"/>
+            <circle class="s" cx="100" cy="195" r="3.5"/>
+            <circle class="s" cx="100" cy="217" r="13"/>
+          </svg>
+        </div>
+        <div class="tile-text">
+          <h3 class="name">Alexandria Audio Monitor</h3>
+          <p class="meta"><span class="p">US$6,500 the pair</span><span class="d">91 dB</span></p>
+          <p class="line">The whole experience, shrunk: a standmount with the dynamic contrast of something twice its size.</p>
+        </div>
+      </a>
+
+      <a class="tile" href="#">
+        <div class="plate">
+          <svg class="draw" viewBox="0 0 200 250" role="img" aria-label="Line drawing: Atrium, front outline. Schematic, not to scale.">
+            <path class="g" d="M10 238H190"/>
+            <rect class="s" x="82.5" y="107" width="35" height="131"/>
+            <circle class="s" cx="100" cy="124" r="7.5"/>
+            <circle class="s" cx="100" cy="124" r="3"/>
+            <circle class="s" cx="100" cy="153" r="13"/>
+          </svg>
+        </div>
+        <div class="tile-text">
+          <h3 class="name">Atrium</h3>
+          <p class="meta"><span class="p">US$17,200 the pair</span><span class="d">90.5 dB</span></p>
+          <p class="line">Transparency and rhythm from the lowest note to the highest.</p>
+        </div>
+      </a>
+
+      <a class="tile" href="praetoria.html">
+        <div class="plate">
+          <svg class="draw" viewBox="0 0 200 250" role="img" aria-label="Line drawing: Praetoria, front outline with horn above a 15-inch cone. Schematic, not to scale.">
+            <path class="g" d="M10 238H190"/>
+            <rect class="s" x="62.5" y="94" width="75" height="144"/>
+            <rect class="s" x="72" y="104" width="56" height="28"/>
+            <rect class="s" x="84" y="111" width="32" height="14"/>
+            <circle class="s" cx="100" cy="180" r="23.8"/>
+            <circle class="s" cx="100" cy="180" r="19.5"/>
+          </svg>
+        </div>
+        <div class="tile-text">
+          <h3 class="name">Praetoria</h3>
+          <p class="meta"><span class="p">US$22,800 the pair</span><span class="d">96 dB</span></p>
+          <p class="line">Horn ease without horn sins; forget the system, enjoy the music.</p>
+        </div>
+      </a>
+
+      <a class="tile" href="#">
+        <div class="plate">
+          <svg class="draw" viewBox="0 0 200 250" role="img" aria-label="Line drawing: Imperium, front outline of a tall tower. Schematic, not to scale.">
+            <path class="g" d="M10 238H190"/>
+            <rect class="s" x="77.5" y="12" width="45" height="226"/>
+            <circle class="s" cx="100" cy="29" r="13"/>
+            <circle class="s" cx="100" cy="49" r="3.5"/>
+            <circle class="s" cx="100" cy="68" r="13"/>
+            <circle class="s" cx="100" cy="96.5" r="13"/>
+            <circle class="s" cx="100" cy="125" r="13"/>
+            <circle class="s" cx="100" cy="153.5" r="13"/>
+            <circle class="s" cx="100" cy="182" r="13"/>
+            <circle class="s" cx="100" cy="210.5" r="13"/>
+          </svg>
+        </div>
+        <div class="tile-text">
+          <h3 class="name">Imperium</h3>
+          <p class="meta"><span class="p">US$28,800 the pair</span><span class="d">94 dB</span></p>
+          <p class="line">The flagship: scale without strain.</p>
+          <span class="confirm">Confirm · availability</span>
+        </div>
+      </a>
+
+    </div>
+    <p class="figcap"><b>Fig. I</b> · The range, front outlines · Schematic, not to scale</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="easy-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">In the room</p>
+      <h2 class="h2" id="easy-h">Easy to live with</h2>
+    </div>
+    <ol class="three">
+      <li>
+        <span class="n" aria-hidden="true">01</span>
+        <h3>Easy on the amplifier.</h3>
+        <p>Sensitivity from 90.5 to 96 dB and loads that stay near 8 ohms: a few good watts are enough.</p>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">02</span>
+        <h3>Tolerant of the room.</h3>
+        <p>Controlled directivity and an even load mean the speaker argues with the room less. Tolerant, never immune.</p>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">03</span>
+        <h3>Built by hand, matched by unit.</h3>
+        <p>Every pair is evaluated, tuned and rechecked against the reference before it leaves Bali.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec paper" aria-labelledby="story-h">
+  <div class="wrap grid">
+    <div class="story-side">
+      <span class="rule" aria-hidden="true"></span>
+      <p class="eyebrow">Story</p>
+      <p class="where">Bali, Indonesia<br>Since 2019</p>
+    </div>
+    <div class="story-main">
+      <h2 class="lede" id="story-h">Kenneth Lin and Henry Kristanto founded Alexandria Audio in 2019.</h2>
+      <p class="body">The workshop is in Bali; the method is slower than it needs to be. Each crossover is revised until it stops being noticed: the Monitor's is on its twelfth.</p>
+      <a class="tlink" href="#">Read the story</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="border-top:0" aria-labelledby="rev-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Reviews</p>
+      <h2 class="rev-h" id="rev-h">What reviewers heard in the Alexandria Audio Monitor</h2>
+    </div>
+    <div class="grid">
+      <blockquote class="rev-big">
+        <q>seemed to almost leap out of its modest skin</q>
+        <cite class="attr" style="font-style:normal">pt.AUDIO · Marc Phillips · 2025</cite>
+      </blockquote>
+      <div class="rev-small">
+        <blockquote>
+          <q>plays with scale belying its stature</q>
+          <cite class="attr" style="font-style:normal">SoundStage! Australia · Edgar Kramer · 2023</cite>
+        </blockquote>
+        <blockquote>
+          <q>compares favorably to monitor loudspeakers within the $10,000 category</q>
+          <cite class="attr" style="font-style:normal">Enjoy the Music · Ric Mancuso · 2023</cite>
+        </blockquote>
+      </div>
+    </div>
+    <p class="rev-foot"><a class="tlink" href="#">All reviews</a></p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hear-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Hear it</p>
+      <h2 class="h2" id="hear-h">Three places to listen</h2>
+    </div>
+    <ul class="places">
+      <li><p class="c">Bali</p><p class="w">The workshop</p></li>
+      <li><p class="c">Singapore</p><p class="w">Artisan Acoustics</p></li>
+      <li><p class="c">Malaysia</p><p class="w">Uniq Fidelity</p></li>
+    </ul>
+    <div class="hear-foot">
+      <p>One message reaches all three.</p>
+      <a class="btn" href="https://wa.me/6282147707279">Request a demo on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="wordmark" href="home.html">Alexandria Audio</a>
+    <p class="tag">Heartfelt Musical Experience… as Intended.</p>
+    <ul class="contact">
+      <li>Bali, Indonesia</li>
+      <li><a href="https://wa.me/6282147707279">WhatsApp +62 821 4770 7279</a></li>
+      <li><a href="mailto:info@alexandriaaudio.com">info@alexandriaaudio.com</a></li>
+      <li><a href="#">Instagram @alexandriaaudio</a></li>
+    </ul>
+    <ul class="small">
+      <li><a href="#">Reviews</a></li>
+      <li><a href="#">Journal</a></li>
+      <li><a href="#">Owner support</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

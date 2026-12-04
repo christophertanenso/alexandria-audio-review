@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Alexandria Audio: layout directions for review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Spectral:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root { --walnut:#161009; --paper:#f6f1e6; --paper-2:#efe7d6; --ink:#2b2318; --ink-soft:#5a4d3b; --gold:#b3893a; --hairline:#d9cdb4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 Spectral, Georgia, serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 56px 24px 80px; }
+  .eyebrow { font: 400 11px/1.4 "IBM Plex Mono", monospace; letter-spacing: .3em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 14px; }
+  h1 { font: 500 clamp(34px, 5vw, 52px)/1.1 "Cormorant Garamond", serif; margin: 0 0 14px; text-wrap: balance; }
+  .lede { font-weight: 300; font-size: 19px; max-width: 62ch; margin: 0 0 44px; color: var(--ink-soft); }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid var(--ink); }
+  .dir { padding: 28px 28px 32px 0; border-bottom: 1px solid var(--hairline); }
+  .dir + .dir { padding-left: 28px; border-left: 1px solid var(--hairline); }
+  .tag { font: 500 11px/1.4 "IBM Plex Mono", monospace; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); margin: 0 0 10px; }
+  h2 { font: 500 30px/1.15 "Cormorant Garamond", serif; margin: 0 0 12px; }
+  .dir p { margin: 0 0 12px; font-size: 16px; }
+  dl { margin: 18px 0 22px; font-size: 15px; }
+  dt { font: 400 10.5px/1.4 "IBM Plex Mono", monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); margin-top: 12px; }
+  dd { margin: 3px 0 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  a.btn { display: inline-block; padding: 11px 16px; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; font: 500 11px/1 "IBM Plex Mono", monospace; letter-spacing: .18em; text-transform: uppercase; }
+  a.btn:hover { background: var(--ink); color: var(--paper); }
+  a.btn:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+  .note { margin-top: 40px; padding: 18px 20px; background: var(--paper-2); border: 1px solid var(--hairline); border-left: 2px solid var(--gold); font-size: 15.5px; max-width: 78ch; }
+  .note b { font-weight: 600; }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .dir, .dir + .dir { padding: 26px 0 28px; border-left: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Alexandria Audio · internal · 4 December 2026</p>
+  <h1>Two layout directions</h1>
+  <p class="lede">Each direction shows the Home page and the Praetoria page. Open each at full width, then narrow the window to phone width. Same copy and figures in both; only the layout differs.</p>
+
+  <div class="grid">
+    <section class="dir">
+      <p class="tag">A · Safe</p>
+      <h2>The Plate</h2>
+      <p>The current colours and typefaces on a wider page: a title plate beside one large image, a ledger of specifications.</p>
+      <dl>
+        <dt>Keeps</dt><dd>Palette, type, match with the printed manuals.</dd>
+        <dt>Risk</dt><dd>Reads as the old look with bigger margins.</dd>
+      </dl>
+      <div class="links"><a class="btn" href="a/home.html">Home</a><a class="btn" href="a/praetoria.html">Praetoria</a></div>
+    </section>
+    <section class="dir">
+      <p class="tag">B · Stretch</p>
+      <h2>The Listening Room</h2>
+      <p>Same palette, dark-led. The photograph runs edge to edge; paper is kept for the specification section.</p>
+      <dl>
+        <dt>Keeps</dt><dd>Palette and type.</dd>
+        <dt>Risk</dt><dd>Needs studio-grade photographs to hold.</dd>
+      </dl>
+      <div class="links"><a class="btn" href="b/home.html">Home</a><a class="btn" href="b/praetoria.html">Praetoria</a></div>
+    </section>
+  </div>
+
+  <p class="note"><b>Mock-ups, not for publication.</b> Items marked CONFIRM are unverified and come out before anything goes live. Line drawings are schematic stand-ins, not final artwork.</p>
+</main>
+</body>
+</html>
