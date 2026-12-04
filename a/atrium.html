@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Atrium · Alexandria Audio · Direction A, The Plate (round 2 mock-up)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --walnut:#161009;--walnut-2:#221a10;--paper:#f6f1e6;--paper-2:#efe7d6;
+  --ink:#2b2318;--ink-soft:#5a4d3b;--gold:#b3893a;--gold-bright:#d4aa5a;
+  --hairline:#d9cdb4;--hairline-dark:#3a2f1c;
+  --pad:clamp(20px,4.5vw,64px);
+  --sec:clamp(64px,8vw,112px);
+  --display:"Cormorant Garamond",Georgia,serif;
+  --body:"Spectral",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;border-radius:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.72 var(--body);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,figure,blockquote,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.dark a:focus-visible{outline-color:var(--gold-bright)}
+[id]{scroll-margin-top:80px}
+
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--ink);color:var(--paper);font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:16px 20px;text-decoration:none}
+.skip:focus{left:8px;top:8px}
+
+.wrap{max-width:calc(1280px + 2 * var(--pad));margin:0 auto;padding:0 var(--pad)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.m{font:400 12px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.pill{display:inline-block;font:500 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);border:1px solid currentColor;padding:2px 7px 1px;vertical-align:middle}
+.dark .pill{color:#b3a37c}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:8px 24px;border:1px solid var(--gold);background:transparent;color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.btn:hover{background:var(--paper-2)}
+.btn--p{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn--p:hover{background:var(--walnut)}
+.btn--s{min-height:44px;padding:4px 18px}
+
+/* internal strip: one thin line */
+.internal{background:var(--paper-2);border-bottom:1px solid var(--hairline)}
+.internal .wrap{display:flex;gap:20px;justify-content:space-between;align-items:center;height:28px}
+.internal,.internal a{font:400 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.internal span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.internal nav{display:flex;gap:16px;flex:none}
+.internal a{white-space:nowrap}
+
+/* header */
+.hdr{border-bottom:1px solid var(--hairline)}
+.hdr-in{position:relative;display:flex;align-items:center;gap:40px;min-height:76px}
+.logo{display:inline-flex;align-items:center;gap:14px;text-decoration:none;margin-right:auto;min-height:44px}
+.logo img{height:40px;width:auto;flex:none}
+.wm{font:500 15px/1.3 var(--display);letter-spacing:.42em;text-transform:uppercase;white-space:nowrap}
+.nav{display:flex;gap:36px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;font:400 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid transparent}
+.nav a:hover,.nav a[aria-current]{border-bottom-color:var(--gold)}
+.menu{display:none}
+.menu summary,.pbar-dd summary{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;cursor:pointer;list-style:none;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.menu summary::-webkit-details-marker,.pbar-dd summary::-webkit-details-marker{display:none}
+.menu[open] summary{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold)}
+.menu nav,.pbar-dd nav{position:absolute;left:0;right:0;top:100%;z-index:40;background:var(--paper);border-top:1px solid var(--hairline);border-bottom:1px solid var(--ink)}
+.menu nav a,.pbar-dd nav a{display:flex;align-items:center;min-height:54px;padding:0 var(--pad);border-bottom:1px solid var(--hairline);font:400 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+.menu nav a:last-child,.pbar-dd nav a:last-child{border-bottom:0}
+
+/* hero: title plate + photograph + action strip in one frame */
+.hero{padding-top:clamp(20px,3vw,40px)}
+.frame{border:1px solid var(--hairline);display:grid;grid-template-columns:7fr 5fr;grid-template-areas:"plate photo" "strip strip"}
+.plate{grid-area:plate;border-right:1px solid var(--hairline);padding:clamp(12px,1.6vw,24px);display:flex}
+.plate-in{flex:1;border:1px solid var(--hairline);padding:clamp(20px,2.8vw,40px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.plate-mid{padding:40px 0}
+.plate h1{font:500 clamp(44px,7vw,108px)/1 var(--display);letter-spacing:.14em;text-transform:uppercase;padding-left:.14em;white-space:nowrap}
+.rule-gold{width:64px;height:1px;background:var(--gold);border:0;margin:clamp(22px,2.6vw,34px) auto}
+.posline{font:400 italic clamp(25px,2.7vw,36px)/1.22 var(--display);max-width:17em;margin:0 auto}
+.descr li{font:400 12px/1.6 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);padding:3px 0}
+.photo{grid-area:photo;display:flex;align-items:flex-end;justify-content:center;background:var(--paper-2);padding:clamp(24px,3vw,40px) 24px clamp(20px,2.4vw,32px)}
+.photo img{height:clamp(440px,60vh,700px);width:auto;max-width:100%;object-fit:contain}
+
+.strip{grid-area:strip;border-top:1px solid var(--hairline);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch}
+.strip-figs{display:grid;grid-template-columns:1fr 1fr 1.6fr}
+.strip-figs li{padding:20px clamp(18px,2.4vw,34px);border-right:1px solid var(--hairline);display:flex;flex-direction:column;justify-content:center}
+.fig-n{font:500 34px/1.1 var(--display);white-space:nowrap}
+.fig-l{margin-top:4px}
+.strip-cta{display:flex;align-items:center;padding:20px clamp(18px,2.4vw,34px)}
+
+/* product bar: follows the hero, then stays with the reader */
+.pbar{position:sticky;top:0;z-index:20;background:var(--paper);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);margin-top:clamp(28px,4vw,56px)}
+.pbar-in{position:relative;display:flex;align-items:center;gap:32px;min-height:60px}
+.pbar-name{font:500 26px/1 var(--display);margin-right:auto}
+.pbar-nav{display:flex;gap:30px}
+.pbar-nav a{display:inline-flex;align-items:center;min-height:44px;font:400 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);border-bottom:1px solid transparent}
+.pbar-nav a:hover{color:var(--ink);border-bottom-color:var(--gold)}
+.pbar-dd{display:none}
+.pbar-dd summary::after{content:"+";margin-left:10px}
+.pbar-dd[open] summary::after{content:"–"}
+
+/* sections */
+.sec{padding-top:var(--sec);padding-bottom:var(--sec)}
+.sec-b{padding-bottom:var(--sec)}
+.band{background:var(--paper-2);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
+h2{font:500 clamp(34px,4vw,46px)/1.12 var(--display)}
+.lede{font:300 clamp(20px,1.9vw,24px)/1.58 var(--body)}
+.side-h{grid-column:1 / span 3}
+.side-b{grid-column:4 / -1}
+.side-h h2{padding-top:14px;border-top:1px solid var(--ink)}
+.side-b .lede{max-width:34em}
+
+/* side vents: the walnut band */
+.dark{background:var(--walnut);color:#d6cbb0}
+.dark .m{color:#b3a37c}
+.dark h2{color:var(--paper)}
+.vent-fig{grid-column:1 / span 5}
+.vent-fig img{width:100%;border:1px solid var(--hairline-dark)}
+.vent-fig figcaption{padding-top:12px}
+.vent-text{grid-column:7 / -1;align-self:center}
+.vent-text h2{margin:12px 0 0}
+.pull{font:400 italic clamp(34px,4.4vw,60px)/1.12 var(--display);color:var(--paper);margin:clamp(24px,3vw,40px) 0;padding-top:clamp(24px,3vw,40px);border-top:1px solid var(--hairline-dark)}
+.vent-text .body{font:300 20px/1.62 var(--body);color:#e8dfc8;max-width:31em;margin-bottom:18px}
+
+/* how it is built: the drawing as a plate */
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 32px;padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:clamp(28px,4vw,56px)}
+.build-fig{grid-column:1 / span 6}
+.build-plate{background:var(--paper-2);border:1px solid var(--hairline);padding:clamp(18px,3vw,44px)}
+.build-plate img{width:100%;max-width:520px;margin:0 auto}
+.build-fig figcaption{padding-top:12px;text-align:center}
+.notes{grid-column:8 / -1;align-self:start;counter-reset:n}
+.notes li{position:relative;counter-increment:n;padding:20px 0 20px 56px;border-top:1px solid var(--hairline)}
+.notes li:first-child{border-top-color:var(--ink)}
+.notes li:last-child{border-bottom:1px solid var(--ink)}
+.notes li::before{content:counter(n);position:absolute;left:0;top:14px;font:500 30px/1.3 var(--display);color:var(--ink-soft)}
+.notes strong{font-weight:600}
+
+/* specifications: rotated label + ledger */
+.vlabel{grid-column:1 / span 2;justify-self:start;align-self:start;writing-mode:vertical-rl;transform:rotate(180deg);font:400 clamp(64px,6.6vw,92px)/.9 var(--display);color:var(--ink-soft);white-space:nowrap;margin-left:-.08em}
+.ledger-wrap{grid-column:4 / -1}
+.ledger{width:100%;border-collapse:collapse;border-top:1px solid var(--ink)}
+.ledger tr{border-bottom:1px solid var(--hairline)}
+.ledger tr:last-child{border-bottom:2px solid var(--ink)}
+.ledger th{width:38%;text-align:left;vertical-align:top;background:var(--paper-2);font:400 12px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);padding:17px 16px 14px}
+.ledger td{font-size:17px;line-height:1.6;padding:12px 0 12px 24px;vertical-align:top}
+.own-note{font-style:italic;padding-top:20px;max-width:34em}
+
+/* questions */
+.faq{border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--hairline)}
+.faq details:last-child{border-bottom:1px solid var(--ink)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px;padding:10px 0;cursor:pointer;list-style:none;font:500 clamp(22px,2vw,26px)/1.2 var(--display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 20px/1 var(--mono);color:var(--ink-soft);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 48px 24px 0;max-width:38em}
+
+/* closing */
+.close{border:1px solid var(--hairline)}
+.close-text{grid-column:1 / span 7;padding:clamp(28px,4.4vw,64px);align-self:center}
+.close-text h2{font-size:clamp(38px,4.6vw,60px);margin-bottom:14px}
+.close-act{grid-column:9 / -1;padding:clamp(28px,4.4vw,64px) clamp(28px,4.4vw,64px) clamp(28px,4.4vw,64px) 0;align-self:center}
+.close-act .btn{width:100%}
+.steps{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--hairline);background:var(--paper-2)}
+.steps li{display:flex;gap:18px;align-items:baseline;padding:24px clamp(20px,2.6vw,36px);border-left:1px solid var(--hairline)}
+.steps li:first-child{border-left:0}
+.steps .n{font:500 34px/1 var(--display);color:var(--ink-soft);flex:none}
+.steps p{font-size:17px;line-height:1.55}
+
+/* footer */
+.ftr{padding:clamp(56px,7vw,88px) 0 32px}
+.ftr .logo{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:20px;color:var(--paper)}
+.ftr .logo img{height:68px}
+.ftr-tag{font:400 italic 22px/1.4 var(--display);color:#cdbf9f}
+.ftr-a{grid-column:1 / span 5}
+.ftr-b{grid-column:7 / span 4}
+.ftr-c{grid-column:11 / -1}
+.ftr li{font:400 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#d6cbb0}
+.ftr li a,.ftr li span{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.ftr li a:hover{text-decoration:underline;text-underline-offset:4px}
+.ftr-fine{margin-top:48px;padding-top:20px;border-top:1px solid var(--hairline-dark)}
+
+/* phone bottom bar */
+.bbar{display:none}
+
+/* the one entrance animation */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise .9s ease both}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
+
+/* ---------- tablet ---------- */
+@media (max-width:1100px){
+  .nav{gap:24px}
+  .hdr-in{gap:24px}
+  .pbar-nav{gap:20px}
+  .strip{grid-template-columns:1fr}
+  .strip-figs li:last-child{border-right:0}
+  .strip-cta{border-top:1px solid var(--hairline)}
+  .strip-cta .btn{width:100%}
+  .notes{grid-column:7 / -1}
+  .build-fig{grid-column:1 / span 6}
+}
+/* ---------- mobile ---------- */
+@media (max-width:900px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  [id]{scroll-margin-top:60px}
+  .hdr-in{gap:8px;min-height:62px}
+  .logo{gap:9px}
+  .logo img{height:34px}
+  .wm{font-size:12px;letter-spacing:.22em;white-space:normal}
+  .wm span{display:block}
+  .nav{display:none}
+  .menu{display:block}
+  .hdr-in>.btn{padding:4px 12px;letter-spacing:.1em}
+
+  /* first screen: name, line and photograph side by side, then the action, then the figures */
+  .hero{padding-top:16px}
+  .frame{grid-template-columns:minmax(0,1fr) 128px;grid-template-areas:"plate photo" "strip strip"}
+  .plate{border-right:0;padding:0}
+  .plate-in{border:0;padding:18px 12px 18px 18px;align-items:flex-start;text-align:left;justify-content:flex-start}
+  .plate-mid{padding:22px 0 0}
+  .plate h1{font-size:clamp(34px,10.6vw,56px);letter-spacing:.1em;padding-left:0}
+  .rule-gold{margin:18px 0}
+  .posline{font-size:23px;margin:0}
+  .descr{display:none}
+  .photo{padding:16px 10px 14px;border-left:1px solid var(--hairline)}
+  .photo img{height:clamp(300px,84vw,420px)}
+  .strip-cta{order:-1;border-top:0;border-bottom:1px solid var(--hairline);padding:14px}
+  .strip-figs{grid-template-columns:1fr 1fr}
+  .strip-figs li{padding:12px 14px}
+  .strip-figs li:nth-child(2){border-right:0}
+  .strip-figs li:nth-child(3){grid-column:1 / -1;border-top:1px solid var(--hairline)}
+  .fig-n{font-size:26px}
+
+  .pbar-in{min-height:48px}
+  .pbar-nav,.pbar-in>.btn{display:none}
+  .pbar-dd{display:block}
+  .pbar-name{font-size:22px}
+
+  .side-h,.side-b,.vent-fig,.vent-text,.build-fig,.notes,.vlabel,.ledger-wrap,.close-text,.close-act,.ftr-a,.ftr-b,.ftr-c{grid-column:1 / -1}
+  .side-h{margin-bottom:20px}
+  .vent-fig{max-width:420px}
+  .vent-text{margin-top:32px}
+  .vent-text .body{font-size:18px}
+  .notes{margin-top:32px}
+  .vlabel{writing-mode:horizontal-tb;transform:none;font-size:38px;line-height:1.1;color:var(--ink);margin:0 0 20px}
+  .ledger,.ledger tbody,.ledger tr,.ledger th,.ledger td{display:block;width:100%}
+  .ledger tr{padding:13px 0 12px}
+  .ledger th{background:transparent;padding:0 0 4px}
+  .ledger td{padding:0}
+  .faq details p{padding-right:0}
+  .close-text{padding:28px 20px 20px}
+  .close-act{padding:0 20px 28px}
+  .steps{grid-template-columns:1fr}
+  .steps li{border-left:0;border-top:1px solid var(--hairline);padding:18px 20px}
+  .steps li:first-child{border-top:0}
+  .ftr-b,.ftr-c{margin-top:24px}
+
+  .bbar{display:flex;align-items:center;justify-content:space-between;gap:16px;position:fixed;left:0;right:0;bottom:0;z-index:30;min-height:64px;padding:8px 20px calc(8px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--ink)}
+  .bbar-name{font:500 26px/1 var(--display)}
+  .bbar .btn{min-height:46px;padding:4px 26px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<div class="internal">
+  <div class="wrap">
+    <span>Direction A · The Plate · Round 2 mock-up, not for publication</span>
+    <nav aria-label="Mock-up pages"><a href="home.html">Home</a><a href="atrium.html">Atrium</a><a href="../index.html">All</a></nav>
+  </div>
+</div>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="home.html">
+      <img src="../assets/logo-emblem-gold.png" width="467" height="379" alt="">
+      <span class="wm"><span>Alexandria</span> <span>Audio</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="atrium.html" aria-current="page">Speakers</a>
+      <a href="#">Gravitas</a>
+      <a href="#">Story</a>
+      <a href="#">Hear it</a>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Primary, mobile">
+        <a href="atrium.html">Speakers</a>
+        <a href="#">Gravitas</a>
+        <a href="#">Story</a>
+        <a href="#">Hear it</a>
+      </nav>
+    </details>
+    <a class="btn btn--s" href="https://wa.me/6282147707279">WhatsApp</a>
+  </div>
+</header>
+
+<main id="content">
+
+  <!-- 1. Hero: title plate, the Atrium on a paper-2 panel, action strip (figures and WhatsApp only) -->
+  <section class="hero wrap" aria-labelledby="hero-h">
+    <div class="frame">
+      <div class="plate">
+        <div class="plate-in rise">
+          <p class="m">Alexandria Audio · Two-way floorstander</p>
+          <div class="plate-mid">
+            <h1 id="hero-h">Atrium</h1>
+            <hr class="rule-gold">
+            <p class="posline">Transparency and rhythm from the lowest note to the highest.</p>
+          </div>
+          <ul class="descr">
+            <li>Hand-built in Bali</li>
+          </ul>
+        </div>
+      </div>
+
+      <figure class="photo">
+        <img src="../assets/atrium-studio.webp" width="900" height="2612" alt="Alexandria Audio Atrium loudspeaker, three-quarter view: wood-veneer side panel with a brass-trimmed vent, black faceted front with two drivers and a brass badge">
+      </figure>
+
+      <div class="strip">
+        <ul class="strip-figs" aria-label="Key figures">
+          <li><p class="fig-n">90.5 dB</p><p class="m fig-l">Sensitivity</p></li>
+          <li><p class="fig-n">8 Ω</p><p class="m fig-l">Nominal</p></li>
+          <li><p class="fig-n">35 Hz – 45 kHz</p><p class="m fig-l">Frequency range</p></li>
+        </ul>
+        <div class="strip-cta">
+          <a class="btn btn--p" href="https://wa.me/6282147707279">Request a demo on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product bar: anchors on desktop, one dropdown on phones. No price shown, only the link to it. -->
+  <div class="pbar">
+    <div class="wrap pbar-in">
+      <span class="pbar-name">Atrium</span>
+      <nav class="pbar-nav" aria-label="On this page">
+        <a href="#overview">Overview</a>
+        <a href="#side-vents">Side vents</a>
+        <a href="#design">Design</a>
+        <a href="#specifications">Specifications</a>
+        <a href="#price">Price</a>
+      </nav>
+      <details class="pbar-dd">
+        <summary>On this page</summary>
+        <nav aria-label="On this page, mobile">
+          <a href="#overview">Overview</a>
+          <a href="#side-vents">Side vents</a>
+          <a href="#design">Design</a>
+          <a href="#specifications">Specifications</a>
+          <a href="#price">Price</a>
+        </nav>
+      </details>
+      <a class="btn btn--s" href="https://wa.me/6282147707279">WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- 2. Overview -->
+  <section class="wrap sec" id="overview" aria-labelledby="ov-h">
+    <div class="g">
+      <div class="side-h"><h2 id="ov-h">Overview</h2></div>
+      <div class="side-b">
+        <p class="lede">The Atrium is a two-way floorstander built around a bass-midrange driver made for this speaker alone, a Dual Piston tweeter and a managed-resonance cabinet: engineered to sound its best in an ordinary, furnished room, not a laboratory.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. The side vents: the walnut band -->
+  <section class="dark sec" id="side-vents" aria-labelledby="vent-h">
+    <div class="wrap g">
+      <figure class="vent-fig">
+        <img src="../assets/atrium-side-vent.jpg" width="668" height="1038" loading="lazy" alt="The Atrium seen from the side: a full wood-veneer panel with a brass-trimmed vent slot near the top">
+        <figcaption class="m">Atrium · side panel and vent</figcaption>
+      </figure>
+      <div class="vent-text">
+        <span class="m">One in each side panel</span>
+        <h2 id="vent-h">The side vents</h2>
+        <p class="pull">Keep the vents clear, and the room has less to argue with.</p>
+        <p class="body">Look at the Atrium from the side and you see the detail most people ask about first: a slot in each panel, trimmed in brass. The vents are part of how the Atrium controls where its sound goes, so the room has less to argue with. They are also the one thing to mind when you place it: keep them clear of walls and furnishings.</p>
+        <span class="pill">Confirm · vent wording with Henry</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. How it is built: the workshop's exploded drawing as a plate -->
+  <section class="wrap sec" id="design" aria-labelledby="design-h">
+    <div class="sec-head">
+      <h2 id="design-h">How it is built</h2>
+      <span class="m">Five notes beside the drawing</span>
+    </div>
+    <div class="g">
+      <figure class="build-fig">
+        <div class="build-plate">
+          <img src="../assets/atrium-exploded-ink.png" width="1060" height="1323" loading="lazy" alt="Exploded line drawing of the Atrium cabinet: baffle, drivers, internal brace frame and side panels with vent openings">
+        </div>
+        <figcaption class="m">Fig. I · Atrium, construction overview</figcaption>
+      </figure>
+      <ol class="notes">
+        <li>Dual Piston tweeter: a 25 mm dome and a 45 mm cone acting as one source.</li>
+        <li>220 mm bass-midrange driver, built for this speaker alone.</li>
+        <li>Side vents, one in each side panel, trimmed in brass.</li>
+        <li>Cabinet: a veneered timber column damped with synthetic leather, with aluminium top, bottom and sub-baffle. <strong>Managed Resonance:</strong> each panel is given a different resonance, so no single one is left to dominate. A principle of construction, not a measurement.</li>
+        <li>Rear panel: binding posts and a four-position treble dial.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Easy to drive, easy to place -->
+  <section class="band sec" aria-labelledby="drive-h">
+    <div class="wrap g">
+      <div class="side-h"><h2 id="drive-h">Easy to drive, easy to place</h2></div>
+      <div class="side-b">
+        <p class="lede">The load is an even 8 ohms, so the amplifier is never asked to fight. Valve amplifiers of modest power are welcome. Give the Atrium 20 cm from the walls and keep the side vents clear; the room still counts.</p>
+        <p style="margin-top:18px"><span class="pill">Confirm · minimum impedance, minimum power</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Specifications: rotated label + ledger -->
+  <section class="wrap sec" id="specifications" aria-labelledby="spec-h">
+    <div class="g">
+      <h2 class="vlabel" id="spec-h">Specifications</h2>
+      <div class="ledger-wrap">
+        <table class="ledger">
+          <tbody>
+            <tr><th scope="row">Design</th><td>Two-way bass reflex floorstander</td></tr>
+            <tr><th scope="row">High-frequency driver</th><td>45 mm Dual Piston tweeter (25 mm dome, 45 mm cone)</td></tr>
+            <tr><th scope="row">Bass-midrange driver</th><td>220 mm, proprietary</td></tr>
+            <tr><th scope="row">Crossover</th><td>2.1 kHz</td></tr>
+            <tr><th scope="row">Sensitivity</th><td>90.5 dB</td></tr>
+            <tr><th scope="row">Nominal impedance</th><td>8 Ω</td></tr>
+            <tr><th scope="row">Frequency range</th><td>35 Hz – 45 kHz</td></tr>
+            <tr><th scope="row">Maximum output</th><td>108 dB</td></tr>
+            <tr><th scope="row">Treble adjustment</th><td>Four-position rear dial</td></tr>
+            <tr><th scope="row">Dimensions (W × H × D)</th><td>280 × 1050 × 338 mm</td></tr>
+            <tr><th scope="row">Weight</th><td><span class="pill">Confirm · weight</span></td></tr>
+            <tr><th scope="row">Finishes</th><td><span class="pill">Confirm · finishes</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Questions -->
+  <section class="band sec" aria-labelledby="faq-h">
+    <div class="wrap g">
+      <div class="side-h"><h2 id="faq-h">Questions</h2></div>
+      <div class="side-b faq">
+        <details>
+          <summary>What amplifier does it need?</summary>
+          <p>An 8-ohm load and 90.5 dB sensitivity make the Atrium easy to drive. Valve amplifiers of modest power are welcome.</p>
+        </details>
+        <details>
+          <summary>How much space does it need?</summary>
+          <p>Keep it at least 20 cm from the side and front walls, with the side vents clear. <span class="pill">Confirm · placement figures</span></p>
+        </details>
+        <details>
+          <summary>Does it need running in?</summary>
+          <p>Yes: allow about 200 hours for the bass to fill out and the midrange to gain weight. <span class="pill">Confirm · break-in</span></p>
+        </details>
+        <details>
+          <summary>Can I adjust the treble?</summary>
+          <p>A four-position dial on the rear panel lets you match the treble to the room.</p>
+        </details>
+        <details>
+          <summary>Where can I hear it?</summary>
+          <p>In Bali, Singapore or Malaysia. Send a message and we will tell you the nearest.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Price and ownership: quiet, ledger type, the only place the price appears -->
+  <section class="wrap sec" id="price" aria-labelledby="own-h">
+    <div class="g">
+      <div class="side-h"><h2 id="own-h">Price and ownership</h2></div>
+      <div class="side-b">
+        <table class="ledger">
+          <tbody>
+            <tr><th scope="row">Price</th><td>US$17,200 the pair</td></tr>
+            <tr><th scope="row">Delivery</th><td>Each speaker travels in its own flight case</td></tr>
+            <tr><th scope="row">Inspection</th><td>20-point inspection and 24-hour test, every unit</td></tr>
+            <tr><th scope="row">Warranty</th><td><span class="pill">Confirm · warranty</span></td></tr>
+          </tbody>
+        </table>
+        <p class="own-note">We publish our prices because the comparison is the argument.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Closing -->
+  <section class="wrap sec-b" aria-labelledby="close-h">
+    <div class="close g">
+      <div class="close-text">
+        <h2 id="close-h">Hear the Atrium.</h2>
+        <p class="lede">By appointment in Bali, Singapore and Malaysia.</p>
+      </div>
+      <div class="close-act">
+        <a class="btn btn--p" href="https://wa.me/6282147707279">Request a demo on WhatsApp</a>
+      </div>
+      <ol class="steps" aria-label="What happens after you message">
+        <li><span class="n" aria-hidden="true">1</span><p>Send a message.</p></li>
+        <li><span class="n" aria-hidden="true">2</span><p>We tell you the nearest place to listen: Bali, Singapore or Malaysia.</p></li>
+        <li><span class="n" aria-hidden="true">3</span><p>Hear it with your own music.</p></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dark ftr">
+  <div class="wrap">
+    <div class="g">
+      <div class="ftr-a">
+        <a class="logo" href="home.html">
+          <img src="../assets/logo-emblem-gold-bright.png" width="467" height="379" loading="lazy" alt="">
+          <span class="wm">Alexandria Audio</span>
+        </a>
+        <p class="ftr-tag">Heartfelt Musical Experience… as Intended.</p>
+      </div>
+      <ul class="ftr-b">
+        <li><span>Bali, Indonesia</span></li>
+        <li><a href="https://wa.me/6282147707279">WhatsApp +62 821 4770 7279</a></li>
+        <li><a href="mailto:info@alexandriaaudio.com">info@alexandriaaudio.com</a></li>
+        <li><a href="#">Instagram @alexandriaaudio</a></li>
+      </ul>
+      <ul class="ftr-c">
+        <li><a href="atrium.html">Speakers</a></li>
+        <li><a href="#">Gravitas</a></li>
+        <li><a href="#">Story</a></li>
+        <li><a href="#">Hear it</a></li>
+        <li><a href="#">Reviews</a></li>
+        <li><a href="#">Journal</a></li>
+        <li><a href="#">Owner support</a></li>
+      </ul>
+    </div>
+    <p class="m ftr-fine">Alexandria Audio · Bali, Indonesia</p>
+  </div>
+</footer>
+
+<!-- Phones only: fixed bottom bar, model name left, WhatsApp right. No price. -->
+<div class="bbar">
+  <span class="bbar-name">Atrium</span>
+  <a class="btn btn--p" href="https://wa.me/6282147707279">WhatsApp</a>
+</div>
+
+</body>
+</html>

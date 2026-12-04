@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Alexandria Audio · Direction A, The Plate · Home (mock-up)</title>
+<title>Alexandria Audio · Direction A, The Plate · Home (round 2 mock-up)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
   --ink:#2b2318;--ink-soft:#5a4d3b;--gold:#b3893a;--gold-bright:#d4aa5a;
   --hairline:#d9cdb4;--hairline-dark:#3a2f1c;
   --pad:clamp(20px,4.5vw,64px);
-  --sec:clamp(72px,9vw,128px);
+  --sec:clamp(64px,8vw,112px);
   --display:"Cormorant Garamond",Georgia,serif;
   --body:"Spectral",Georgia,serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -22,45 +22,65 @@
 *,*::before,*::after{box-sizing:border-box;border-radius:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.72 var(--body);overflow-x:clip}
-img,svg{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 h1,h2,h3,p,figure,blockquote,ul,ol,dl,dd{margin:0;padding:0}
 ul,ol{list-style:none}
 a{color:inherit}
-a:focus-visible,summary:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .dark a:focus-visible{outline-color:var(--gold-bright)}
+[id]{scroll-margin-top:24px}
+
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--ink);color:var(--paper);font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:16px 20px;text-decoration:none}
+.skip:focus{left:8px;top:8px}
 
 .wrap{max-width:calc(1280px + 2 * var(--pad));margin:0 auto;padding:0 var(--pad)}
 .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
-.m{font:400 11px/1.6 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
-.lnk{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--ink-soft)}
+.m{font:400 12px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.lnk{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--gold)}
 .lnk:hover{text-decoration-color:currentColor}
-.pill{display:inline-block;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);border:1px solid currentColor;padding:4px 6px 3px;vertical-align:middle;line-height:1.5}
-.dark .pill{color:#9b8a63}
+a.tap{display:inline-flex;align-items:center;min-height:44px}
+.pill{display:inline-block;font:500 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);border:1px solid currentColor;padding:2px 7px 1px;vertical-align:middle}
+.dark .pill{color:#b3a37c}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:6px 22px;border:1px solid var(--gold);background:transparent;color:var(--ink);font:500 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:8px 24px;border:1px solid var(--gold);background:transparent;color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
 .btn:hover{background:var(--paper-2)}
-.btn--s{min-height:38px;padding:4px 16px;border-color:var(--ink-soft)}
+.btn--p{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn--p:hover{background:var(--walnut)}
+.btn--s{min-height:44px;padding:4px 18px}
 
-/* internal strip */
+/* internal strip: one thin line */
 .internal{background:var(--paper-2);border-bottom:1px solid var(--hairline)}
-.internal .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;padding-top:7px;padding-bottom:7px}
-.internal,.internal a{font:400 10px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
-.internal nav{display:flex;gap:18px}
+.internal .wrap{display:flex;gap:20px;justify-content:space-between;align-items:center;height:28px}
+.internal,.internal a{font:400 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.internal span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.internal nav{display:flex;gap:16px;flex:none}
+.internal a{white-space:nowrap}
 
 /* header */
 .hdr{border-bottom:1px solid var(--hairline)}
-.hdr-in{display:flex;align-items:center;gap:40px;min-height:76px}
-.wm{font:500 15px/1 var(--display);letter-spacing:.42em;text-transform:uppercase;text-decoration:none;white-space:nowrap;margin-right:auto}
+.hdr-in{position:relative;display:flex;align-items:center;gap:40px;min-height:76px}
+.logo{display:inline-flex;align-items:center;gap:14px;text-decoration:none;margin-right:auto;min-height:44px}
+.logo img{height:40px;width:auto;flex:none}
+.wm{font:500 15px/1.3 var(--display);letter-spacing:.42em;text-transform:uppercase;white-space:nowrap}
 .nav{display:flex;gap:36px}
-.nav a{font:400 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:10px 0;border-bottom:1px solid transparent}
-.nav a:hover{border-bottom-color:var(--ink-soft)}
+.nav a{display:inline-flex;align-items:center;min-height:44px;font:400 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid transparent}
+.nav a:hover,.nav a[aria-current]{border-bottom-color:var(--gold)}
+.menu{display:none}
+.menu summary{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;cursor:pointer;list-style:none;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.menu summary::-webkit-details-marker{display:none}
+.menu[open] summary{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold)}
+.menu nav{position:absolute;left:0;right:0;top:100%;z-index:40;background:var(--paper);border-top:1px solid var(--hairline);border-bottom:1px solid var(--ink)}
+.menu nav a{display:flex;align-items:center;min-height:54px;padding:0 var(--pad);border-bottom:1px solid var(--hairline);font:400 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+.menu nav a:last-child{border-bottom:0}
+
+/* show notice: one slim line, part of the header */
+.show{border-top:1px solid var(--hairline);background:var(--paper-2)}
+.show .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;min-height:44px}
+.show .m{color:var(--ink)}
 
 /* hero */
 .hero{padding-top:clamp(20px,3vw,40px)}
 .frame{border:1px solid var(--hairline)}
-.show{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;justify-content:space-between;padding:13px clamp(16px,2.6vw,36px);border-bottom:1px solid var(--hairline);background:var(--paper-2)}
-.show .m{color:var(--ink)}
-.show span.m{display:inline}
 .hero-grid{display:grid;grid-template-columns:7fr 5fr}
 .plate{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,3.6vw,52px);border-right:1px solid var(--hairline)}
 .plate-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding-bottom:18px;border-bottom:1px solid var(--hairline)}
@@ -68,49 +88,42 @@ a:focus-visible,summary:focus-visible{outline:1px solid var(--gold);outline-offs
 .plate h1{font:500 clamp(38px,5vw,72px)/1.03 var(--display);letter-spacing:-.005em;max-width:13.5em}
 .rule-gold{width:64px;height:1px;background:var(--gold);border:0;margin:clamp(24px,3vw,36px) 0}
 .lede{font:300 20px/1.6 var(--body);max-width:30em}
-.plate-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 24px;padding-top:22px;border-top:1px solid var(--hairline)}
-.price-line{font:500 12px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.plate-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;padding-top:26px;border-top:1px solid var(--hairline)}
 .hero-fig{display:flex;flex-direction:column}
-.hero-fig .ph{flex:1}
-.hero-fig figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:13px 18px;border-top:1px solid var(--hairline)}
-
-/* photograph placeholder */
-.ph{position:relative;display:flex;align-items:center;justify-content:center;width:100%;background:var(--paper-2);padding:40px 28px;text-align:center}
-.ph::before{content:"";position:absolute;inset:14px;border:1px solid var(--hairline)}
-.ph-cap{position:relative;font:400 11px/1.9 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);max-width:26em}
-.ph-cap b{display:block;font-weight:400;opacity:.8}
-.ph--line{border:1px solid var(--hairline)}
-.dark .ph{background:var(--walnut-2);border:1px solid var(--hairline-dark)}
-.dark .ph::before{border-color:var(--hairline-dark)}
-.dark .ph-cap{color:#9b8a63}
+.stand{flex:1;display:flex;align-items:flex-end;justify-content:center;background:var(--paper-2);padding:clamp(24px,3vw,40px) 24px clamp(20px,2.4vw,32px)}
+.stand img{height:clamp(440px,66vh,700px);width:auto;max-width:100%;object-fit:contain}
+.hero-fig figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;padding:4px 18px;border-top:1px solid var(--hairline);min-height:52px}
+.trust{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;border-top:1px solid var(--hairline);padding:4px clamp(16px,3.6vw,52px);min-height:52px}
+.trust a{text-decoration:none;color:var(--ink);padding:10px 0}
+.trust a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--gold)}
 
 /* one sentence */
-.sentence{min-height:clamp(280px,36vw,460px);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 var(--pad)}
-.sentence p{font:400 italic clamp(27px,3.2vw,42px)/1.2 var(--display)}
+.sentence{min-height:clamp(200px,24vw,320px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--pad)}
+.sentence p{font:400 italic clamp(30px,3.6vw,48px)/1.2 var(--display)}
+.sentence .rule-gold{margin:22px auto 0}
 
 /* section heads */
 .sec{padding-top:var(--sec);padding-bottom:var(--sec)}
-.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 32px;padding-bottom:22px;border-bottom:1px solid var(--ink)}
+.sec-b{padding-bottom:var(--sec)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 32px;padding-bottom:20px;border-bottom:1px solid var(--ink)}
 h2{font:500 clamp(34px,4vw,46px)/1.12 var(--display)}
 
 /* range tiles */
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--hairline)}
 .tile{display:flex;flex-direction:column;border-left:1px solid var(--hairline);text-decoration:none;color:inherit}
 .tile:last-child{border-right:1px solid var(--hairline)}
-.tile-fig{background:var(--paper-2);border-bottom:1px solid var(--hairline);padding:22px 18px 14px}
-.tile-fig svg{width:100%;height:auto}
+.tile-fig{position:relative;aspect-ratio:4/5;background:var(--paper-2);border-bottom:1px solid var(--hairline);padding:22px;display:flex}
+.tile-fig img{position:absolute;left:22px;top:22px;width:calc(100% - 44px);height:calc(100% - 44px);max-width:none;object-fit:contain;object-position:50% 100%}
+.tile-fig img.print{object-fit:cover;object-position:62% 50%}
+.tile-ph{position:absolute;inset:22px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--hairline);padding:16px;font:400 12px/1.8 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
 .tile-body{display:flex;flex-direction:column;flex:1;padding:22px 22px 0}
-.tile-no{margin-bottom:10px}
+.tile-no{margin-bottom:8px}
 .tile h3{font:500 29px/1.08 var(--display);min-height:2.16em}
-.tile-line{font-size:15.5px;line-height:1.62;color:var(--ink-soft);padding:12px 0 22px;flex:1}
-.tile-data{display:flex;justify-content:space-between;gap:12px;padding:14px 0 15px;border-top:1px solid var(--hairline);font:500 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.tile-data span:last-child{color:var(--ink-soft);font-weight:400;white-space:nowrap}
+.tile-line{font-size:17px;line-height:1.6;padding:12px 0 22px;flex:1}
+.tile-data{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;border-top:1px solid var(--hairline);font:500 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.tile-data .view{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--gold)}
 a.tile:hover .tile-fig{background:var(--paper)}
 a.tile:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
-.dwg *{fill:none;stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linecap:square}
-.dwg .hid{stroke-dasharray:4 4;stroke:var(--ink-soft)}
-.dwg .floor{stroke:var(--ink-soft)}
-.tiles-note{padding-top:14px}
 
 /* easy to live with */
 .easy h2{grid-column:1 / span 3}
@@ -118,21 +131,22 @@ a.tile:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-und
 .easy-list li{padding:4px 28px 6px;border-left:1px solid var(--hairline)}
 .easy-list .num{display:block;font:400 30px/1 var(--display);color:var(--ink-soft);margin-bottom:26px}
 h3.h3{font:600 26px/1.15 var(--display);margin-bottom:12px}
-.easy-list p{font-size:16px;line-height:1.68}
 
-/* story band */
-.dark{background:var(--walnut);color:#cabfa3}
-.dark .m{color:#9b8a63}
+/* walnut band: story */
+.dark{background:var(--walnut);color:#d6cbb0}
+.dark .m{color:#b3a37c}
 .dark h2{color:var(--paper)}
-.dark .lnk{color:#e8dfc8;text-decoration-color:#9b8a63}
+.dark .lnk{color:#e8dfc8;text-decoration-color:var(--gold-bright)}
 .story-text{grid-column:1 / span 5;align-self:center}
 .story-text h2{margin:14px 0 24px}
-.story-text p{font:300 20px/1.62 var(--body);color:#e8dfc8;margin-bottom:28px}
+.story-text p{font:300 20px/1.62 var(--body);color:#e8dfc8;margin-bottom:20px}
 .story-fig{grid-column:7 / -1}
+.story-fig img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:60% 46%;border:1px solid var(--hairline-dark)}
+.story-fig figcaption{padding-top:12px}
 
 /* reviews */
 .reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.reviews li{display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding:36px 32px 6px;border-left:1px solid var(--hairline)}
+.reviews li{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:36px 32px 6px;border-left:1px solid var(--hairline)}
 .reviews li:first-child{padding-left:0;border-left:0}
 .reviews blockquote p{font:400 italic clamp(25px,2.3vw,31px)/1.22 var(--display)}
 .rev-h{font-size:clamp(28px,2.8vw,36px);max-width:19em}
@@ -146,19 +160,24 @@ h3.h3{font:600 26px/1.15 var(--display);margin-bottom:12px}
 .places{border-top:1px solid var(--ink)}
 .places li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--hairline)}
 .places b{font:500 24px/1.2 var(--display)}
-.hear-list .pill{margin-top:16px}
+.steps{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--hairline);background:var(--paper-2)}
+.steps li{display:flex;gap:18px;align-items:baseline;padding:24px clamp(20px,2.6vw,36px);border-left:1px solid var(--hairline)}
+.steps li:first-child{border-left:0}
+.steps .n{font:500 34px/1 var(--display);color:var(--ink-soft);flex:none}
+.steps p{font-size:17px;line-height:1.55}
 
 /* footer */
-.ftr{padding:clamp(56px,7vw,88px) 0 36px}
-.ftr .wm{color:var(--paper);display:inline-block;margin-bottom:22px}
-.ftr-tag{font:400 italic 21px/1.4 var(--display);color:#cdbf9f}
+.ftr{padding:clamp(56px,7vw,88px) 0 32px}
+.ftr .logo{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:20px;color:var(--paper)}
+.ftr .logo img{height:68px}
+.ftr-tag{font:400 italic 22px/1.4 var(--display);color:#cdbf9f}
 .ftr-a{grid-column:1 / span 5}
 .ftr-b{grid-column:7 / span 4}
 .ftr-c{grid-column:11 / -1}
-.ftr li{font:400 11px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#cabfa3;padding:6px 0}
-.ftr li a{text-decoration:none}
+.ftr li{font:400 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#d6cbb0}
+.ftr li a,.ftr li span{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .ftr li a:hover{text-decoration:underline;text-underline-offset:4px}
-.ftr-fine{margin-top:56px;padding-top:20px;border-top:1px solid var(--hairline-dark);font-size:10px;letter-spacing:.24em;color:#8d7a55}
+.ftr-fine{margin-top:48px;padding-top:20px;border-top:1px solid var(--hairline-dark)}
 
 /* the one entrance animation */
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -171,33 +190,49 @@ h3.h3{font:600 26px/1.15 var(--display);margin-bottom:12px}
   .tile:nth-child(2n){border-right:1px solid var(--hairline)}
   .tile:nth-child(n+3){border-top:1px solid var(--hairline)}
   .tile h3{min-height:0}
+  .tile-fig{aspect-ratio:5/4}
   .easy h2{grid-column:1 / -1;margin-bottom:36px}
   .easy-list{grid-column:1 / -1}
   .easy-list li:first-child{padding-left:0;border-left:0}
+  .nav{gap:24px}
+  .hdr-in{gap:24px}
 }
 /* ---------- mobile ---------- */
 @media (max-width:900px){
-  .hdr-in{flex-wrap:wrap;gap:0 16px;padding-top:14px}
-  .wm{font-size:13px;letter-spacing:.3em}
-  .hdr-in>.btn{order:2}
-  .nav{order:3;width:100%;justify-content:space-between;gap:12px;margin-top:12px;border-top:1px solid var(--hairline)}
-  .nav a{padding:14px 0;letter-spacing:.16em}
+  .hdr-in{gap:8px;min-height:62px}
+  .logo{gap:9px}
+  .logo img{height:34px}
+  .wm{font-size:12px;letter-spacing:.22em;white-space:normal}
+  .wm span{display:block}
+  .nav{display:none}
+  .menu{display:block}
+  .hdr-in>.btn{padding:4px 12px;letter-spacing:.1em}
+  .show .wrap{padding-top:8px;padding-bottom:2px}
   .hero{padding-top:20px}
   .hero-grid{grid-template-columns:1fr}
-  .plate{border-right:0;border-bottom:1px solid var(--hairline);padding:22px 20px 24px}
-  .plate-mid{padding:30px 0 32px}
+  .plate{border-right:0;border-bottom:1px solid var(--hairline);padding:20px 20px 24px}
+  .plate-top span:last-child{display:none}
+  .plate-mid{padding:28px 0 30px}
   .plate h1{font-size:clamp(36px,10.4vw,60px)}
   .lede{font-size:18px}
+  .plate-foot{padding-top:20px}
   .plate-foot .btn{width:100%}
-  .hero-fig .ph{aspect-ratio:4/5}
+  .stand img{height:clamp(380px,112vw,560px)}
+  .trust{padding:10px 20px}
+  .trust{display:block}
+  .trust span{display:block}
+  .trust a{display:block;padding:4px 0 6px;line-height:1.9}
   .story-text,.story-fig,.hear-text,.hear-list,.ftr-a,.ftr-b,.ftr-c{grid-column:1 / -1}
-  .story-fig{margin-top:40px}
+  .story-fig{margin-top:36px}
   .reviews{grid-template-columns:1fr}
-  .reviews li{padding:28px 0;border-left:0;border-bottom:1px solid var(--hairline);gap:18px}
+  .reviews li{padding:28px 0;border-left:0;border-bottom:1px solid var(--hairline);gap:16px}
   .hear-list{padding:0 20px 28px}
   .hear-text{padding:28px 20px}
   .hear-text .btn{width:100%}
-  .ftr-b,.ftr-c{margin-top:32px}
+  .steps{grid-template-columns:1fr}
+  .steps li{border-left:0;border-top:1px solid var(--hairline);padding:18px 20px}
+  .steps li:first-child{border-top:0}
+  .ftr-b,.ftr-c{margin-top:24px}
 }
 @media (max-width:640px){
   .easy-list{grid-template-columns:1fr}
@@ -205,50 +240,66 @@ h3.h3{font:600 26px/1.15 var(--display);margin-bottom:12px}
   .easy-list li:first-child{border-top:1px solid var(--ink)}
   .easy h2{margin-bottom:24px}
   .easy-list .num{margin-bottom:12px}
-  /* range becomes a list: drawing left, text right */
-  .tiles{grid-template-columns:1fr}
+  /* range becomes a list: photograph left, text right */
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  .tile-data{letter-spacing:.05em}
   .tile{flex-direction:row;border-right:1px solid var(--hairline);border-top:0}
   .tile:nth-child(n+2){border-top:1px solid var(--hairline)}
-  .tile-fig{width:104px;flex:none;border-bottom:0;border-right:1px solid var(--hairline);padding:12px 8px 8px;display:flex;align-items:flex-end}
+  .tile-fig{width:116px;flex:none;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--hairline);padding:12px}
+  .tile-fig img{left:12px;top:12px;width:calc(100% - 24px);height:calc(100% - 24px)}
+  .tile-ph{inset:12px;padding:6px;letter-spacing:.06em;line-height:1.6}
   .tile-body{padding:16px 16px 0;min-width:0}
-  .tile h3{font-size:25px}
-  .tile-line{font-size:15px;padding:8px 0 14px}
-  .tile-data{flex-wrap:wrap;gap:2px 12px;padding:10px 0 12px}
-  .show{padding:12px 16px}
+  .tile h3{font-size:26px}
+  .tile-line{padding:8px 0 14px}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 
 <div class="internal">
   <div class="wrap">
-    <span>Direction A · The Plate · Mock-up, not for publication</span>
-    <nav aria-label="Mock-up pages"><a href="home.html">Home</a><a href="praetoria.html">Praetoria</a><a href="../index.html">All directions</a></nav>
+    <span>Direction A · The Plate · Round 2 mock-up, not for publication</span>
+    <nav aria-label="Mock-up pages"><a href="home.html">Home</a><a href="atrium.html">Atrium</a><a href="../index.html">All</a></nav>
   </div>
 </div>
 
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a class="wm" href="home.html">Alexandria Audio</a>
+    <a class="logo" href="home.html">
+      <img src="../assets/logo-emblem-gold.png" width="467" height="379" alt="">
+      <span class="wm"><span>Alexandria</span> <span>Audio</span></span>
+    </a>
     <nav class="nav" aria-label="Primary">
-      <a href="praetoria.html">Speakers</a>
+      <a href="atrium.html">Speakers</a>
       <a href="#">Gravitas</a>
       <a href="#">Story</a>
       <a href="#">Hear it</a>
     </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Primary, mobile">
+        <a href="atrium.html">Speakers</a>
+        <a href="#">Gravitas</a>
+        <a href="#">Story</a>
+        <a href="#">Hear it</a>
+      </nav>
+    </details>
     <a class="btn btn--s" href="https://wa.me/6282147707279">WhatsApp</a>
+  </div>
+  <div class="show">
+    <p class="wrap">
+      <span class="m">Hi-End Asia Singapore · 17–19 December 2026 · Room 334</span>
+      <a class="m lnk tap" href="https://wa.me/6282147707279">Book a listening slot</a>
+    </p>
   </div>
 </header>
 
-<main>
+<main id="content">
 
-  <!-- 1. Hero: title plate (7 col) beside one image (5 col), show banner as the frame's head -->
+  <!-- 1. Hero: title plate (7 col) beside the Atrium on a paper-2 panel (5 col); reviewer row as the frame's foot -->
   <section class="hero wrap" aria-labelledby="hero-h">
     <div class="frame">
-      <p class="show">
-        <span class="m">Hi-End Asia Singapore · 17–19 December 2026 · Room 334 · Praetoria playing&ensp;<span class="pill">Confirm · venue, hours</span></span>
-        <a class="m lnk" href="https://wa.me/6282147707279">Book a listening slot</a>
-      </p>
       <div class="hero-grid">
         <div class="plate rise">
           <div class="plate-top">
@@ -258,117 +309,97 @@ h3.h3{font:600 26px/1.15 var(--display);margin-bottom:12px}
           <div class="plate-mid">
             <h1 id="hero-h">A loudspeaker you stop hearing, so the record can start.</h1>
             <hr class="rule-gold">
-            <p class="lede">High-sensitivity loudspeakers, hand-built in Bali since 2019. Easy on the amplifier, tolerant of the room, and priced in the open.</p>
+            <p class="lede">High-sensitivity loudspeakers, hand-built in Bali since 2019. Easy on the amplifier, tolerant of the room.</p>
           </div>
           <div class="plate-foot">
-            <p class="price-line">From US$6,500 to US$28,800 the pair.</p>
+            <a class="btn btn--p" href="#range">Explore the speakers</a>
             <a class="btn" href="https://wa.me/6282147707279">Request a demo on WhatsApp</a>
           </div>
         </div>
         <figure class="hero-fig">
-          <!-- Swap for: <img id="img-hero" src="…" width="1600" height="2000" alt="Alexandria Audio Praetoria loudspeaker, three-quarter view from the left"> -->
-          <img class="ph-img" id="img-hero" src="https://static.wixstatic.com/media/0b33f6_700d8852bfe240b79581ca63a7786aab~mv2.png/v1/fill/w_1013,h_1800,al_c,q_90/praetoria.png" width="1013" height="1800" alt="Alexandria Audio Praetoria loudspeaker in black finish" style="display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:contain;background:#efe7d6;border:1px solid #d9cdb4">
+          <div class="stand">
+            <img src="../assets/atrium-studio.webp" width="900" height="2612" alt="Alexandria Audio Atrium loudspeaker, three-quarter view: wood-veneer side panel with a brass-trimmed vent, black faceted front with two drivers and a brass badge">
+          </div>
           <figcaption>
-            <span class="m">Praetoria · 96 dB · US$22,800 the pair</span>
-            <a class="m lnk" href="praetoria.html">View the Praetoria</a>
+            <span class="m">Atrium · two-way floorstander</span>
+            <a class="m lnk tap" href="atrium.html">View the Atrium</a>
           </figcaption>
         </figure>
       </div>
+      <p class="trust">
+        <span class="m">Reviewed by</span>
+        <a class="m" href="#reviews">SoundStage! Australia · Enjoy the Music · pt.AUDIO · StereoNET · audioFi</a>
+      </p>
     </div>
   </section>
 
-  <!-- 2. One sentence, one screen -->
+  <!-- 2. One sentence -->
   <section class="sentence" aria-label="Statement">
     <p>The music, not the system.</p>
+    <hr class="rule-gold">
   </section>
 
-  <!-- 3. Range: line-drawing tiles -->
-  <section class="wrap" aria-labelledby="range-h" style="padding-bottom:var(--sec)">
+  <!-- 3. Range: four equal tiles -->
+  <section class="wrap sec-b" id="range" aria-labelledby="range-h">
     <div class="sec-head">
       <h2 id="range-h">The range</h2>
-      <span class="m">Four loudspeakers · Prices per pair</span>
+      <span class="m">Four loudspeakers, one way of voicing</span>
     </div>
     <div class="tiles">
 
       <a class="tile" href="#">
         <div class="tile-fig">
-          <svg class="dwg" viewBox="0 0 260 340" width="260" height="340" role="img" aria-label="Line drawing: Alexandria Audio Monitor, front elevation on a stand">
-            <rect x="106" y="141" width="48" height="77"/>
-            <circle cx="130" cy="158" r="5"/>
-            <circle cx="130" cy="192" r="15"/>
-            <path class="hid" d="M130 218V314M112 314h36M112 314v6M148 314v6"/>
-            <path class="floor" d="M24 320h212"/>
-          </svg>
+          <img class="print" src="../assets/monitor-detail.jpg" width="1200" height="1800" loading="lazy" alt="Alexandria Audio Monitor, close-up of the two drivers in striped gloss veneer">
         </div>
         <div class="tile-body">
           <span class="m tile-no">Standmount</span>
           <h3>Alexandria Audio Monitor</h3>
           <p class="tile-line">The whole experience, shrunk: a standmount with the dynamic contrast of something twice its size.</p>
-          <p class="tile-data"><span>US$6,500</span><span>91 dB</span></p>
+          <p class="tile-data"><span>Sensitivity 91 dB</span><span class="view">View</span></p>
         </div>
       </a>
 
-      <a class="tile" href="#">
+      <a class="tile" href="atrium.html">
         <div class="tile-fig">
-          <svg class="dwg" viewBox="0 0 260 340" width="260" height="340" role="img" aria-label="Line drawing: Atrium, front elevation">
-            <rect x="106" y="141" width="48" height="179"/>
-            <circle cx="130" cy="164" r="5"/>
-            <circle cx="130" cy="200" r="16"/>
-            <path class="floor" d="M24 320h212"/>
-          </svg>
+          <img src="../assets/atrium-studio.webp" width="900" height="2612" loading="lazy" alt="Atrium floorstanding loudspeaker, three-quarter view">
         </div>
         <div class="tile-body">
           <span class="m tile-no">Floorstander</span>
           <h3>Atrium</h3>
           <p class="tile-line">Transparency and rhythm from the lowest note to the highest.</p>
-          <p class="tile-data"><span>US$17,200</span><span>90.5 dB</span></p>
-        </div>
-      </a>
-
-      <a class="tile" href="praetoria.html">
-        <div class="tile-fig">
-          <svg class="dwg" viewBox="0 0 260 340" width="260" height="340" role="img" aria-label="Line drawing: Praetoria, front elevation with horn above a 15-inch woofer">
-            <rect x="79" y="124" width="102" height="196"/>
-            <rect x="94" y="140" width="72" height="38"/>
-            <rect x="126" y="155" width="8" height="8"/>
-            <path d="M94 140l32 15M166 140l-32 15M94 178l32-15M166 178l-32-15"/>
-            <circle cx="130" cy="258" r="32.5"/>
-            <circle cx="130" cy="258" r="28"/>
-            <circle cx="130" cy="258" r="9"/>
-            <path class="floor" d="M24 320h212"/>
-          </svg>
-        </div>
-        <div class="tile-body">
-          <span class="m tile-no">Horn-loaded floorstander</span>
-          <h3>Praetoria</h3>
-          <p class="tile-line">Horn ease without horn sins; forget the system, enjoy the music.</p>
-          <p class="tile-data"><span>US$22,800</span><span>96 dB</span></p>
+          <p class="tile-data"><span>Sensitivity 90.5 dB</span><span class="view">View</span></p>
         </div>
       </a>
 
       <a class="tile" href="#">
         <div class="tile-fig">
-          <svg class="dwg" viewBox="0 0 260 340" width="260" height="340" role="img" aria-label="Line drawing: Imperium, front elevation">
-            <rect x="99" y="13" width="62" height="307"/>
-            <circle cx="130" cy="112" r="6"/>
-            <circle cx="130" cy="166" r="23"/>
-            <path class="floor" d="M24 320h212"/>
-          </svg>
+          <img src="../assets/praetoria.webp" width="900" height="1599" loading="lazy" alt="Praetoria horn-loaded floorstanding loudspeaker, front view, black with oval grille and brass badge">
+        </div>
+        <div class="tile-body">
+          <span class="m tile-no">Horn-loaded floorstander</span>
+          <h3>Praetoria</h3>
+          <p class="tile-line">Horn ease without horn sins; forget the system, enjoy the music.</p>
+          <p class="tile-data"><span>Sensitivity 96 dB</span><span class="view">View</span></p>
+        </div>
+      </a>
+
+      <a class="tile" href="#">
+        <div class="tile-fig">
+          <div class="tile-ph" role="img" aria-label="Photograph to come: Imperium">Photograph to come · Imperium</div>
         </div>
         <div class="tile-body">
           <span class="m tile-no">Flagship tower</span>
           <h3>Imperium</h3>
           <p class="tile-line">The flagship: scale without strain. <span class="pill">Confirm · availability</span></p>
-          <p class="tile-data"><span>US$28,800</span><span>94 dB</span></p>
+          <p class="tile-data"><span>Sensitivity 94 dB</span><span class="view">View</span></p>
         </div>
       </a>
 
     </div>
-    <p class="m tiles-note">Schematic, not to scale&ensp;<span class="pill">Confirm · driver layouts</span></p>
   </section>
 
   <!-- 4. Easy to live with -->
-  <section class="wrap" aria-labelledby="easy-h" style="padding-bottom:var(--sec)">
+  <section class="wrap sec-b" aria-labelledby="easy-h">
     <div class="g easy">
       <h2 id="easy-h">Easy to live with</h2>
       <ol class="easy-list">
@@ -380,7 +411,7 @@ h3.h3{font:600 26px/1.15 var(--display);margin-bottom:12px}
         <li>
           <span class="num" aria-hidden="true">II</span>
           <h3 class="h3">Tolerant of the room.</h3>
-          <p>Controlled directivity and an even load mean the speaker argues with the room less. Tolerant, never immune.</p>
+          <p>Controlled directivity and an even load mean the speaker argues with the room less. On the Atrium you can see part of how: the brass-trimmed vents in its side panels. Tolerant, never immune.</p>
         </li>
         <li>
           <span class="num" aria-hidden="true">III</span>
@@ -398,21 +429,20 @@ h3.h3{font:600 26px/1.15 var(--display);margin-bottom:12px}
         <span class="m">Bali · Since 2019</span>
         <h2 id="story-h">Story</h2>
         <p>Kenneth Lin and Henry Kristanto founded Alexandria Audio in 2019. The workshop is in Bali; the method is slower than it needs to be. Each crossover is revised until it stops being noticed: the Monitor's is on its twelfth.</p>
-        <a class="m lnk" href="#">Read the story</a>
+        <a class="m lnk tap" href="#">Read the story</a>
       </div>
       <figure class="story-fig">
-        <div class="ph" id="img-workshop" role="img" aria-label="Photograph to come: the Bali workshop, a crossover on the bench" data-width="1800" data-height="1200" style="aspect-ratio:1800/1200">
-          <span class="ph-cap">Photography required · Workshop, Bali, crossover on the bench<b>3 : 2 · 1800 × 1200</b></span>
-        </div>
+        <img src="../assets/monitor-detail.jpg" width="1200" height="1800" loading="lazy" alt="Close-up of the Alexandria Audio Monitor: tweeter and bass driver set in striped gloss veneer">
+        <figcaption class="m">Alexandria Audio Monitor · detail</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- 6. Review strip -->
-  <section class="wrap sec" aria-labelledby="rev-h">
+  <!-- 6. Reviews -->
+  <section class="wrap sec" id="reviews" aria-labelledby="rev-h">
     <div class="sec-head">
       <h2 class="rev-h" id="rev-h">What reviewers heard in the Alexandria Audio Monitor</h2>
-      <a class="m lnk" href="#">All reviews</a>
+      <a class="m lnk tap" href="#">All reviews</a>
     </div>
     <ul class="reviews">
       <li>
@@ -430,13 +460,13 @@ h3.h3{font:600 26px/1.15 var(--display);margin-bottom:12px}
     </ul>
   </section>
 
-  <!-- 7. Hear it -->
-  <section class="wrap" aria-labelledby="hear-h" style="padding-bottom:var(--sec)">
+  <!-- 7. Hear it, then what happens next -->
+  <section class="wrap sec-b" aria-labelledby="hear-h">
     <div class="hear g">
       <div class="hear-text">
         <h2 id="hear-h">Hear it</h2>
         <p>Three places to listen: the workshop in Bali, Artisan Acoustics in Singapore, Uniq Fidelity in Malaysia. One message reaches all three.</p>
-        <a class="btn" href="https://wa.me/6282147707279">Request a demo on WhatsApp</a>
+        <a class="btn btn--p" href="https://wa.me/6282147707279">Request a demo on WhatsApp</a>
       </div>
       <div class="hear-list">
         <ul class="places">
@@ -444,8 +474,12 @@ h3.h3{font:600 26px/1.15 var(--display);margin-bottom:12px}
           <li><b>Artisan Acoustics</b><span class="m">Singapore</span></li>
           <li><b>Uniq Fidelity</b><span class="m">Malaysia</span></li>
         </ul>
-        <span class="pill">Confirm · addresses, hours</span>
       </div>
+      <ol class="steps" aria-label="What happens after you message">
+        <li><span class="n" aria-hidden="true">1</span><p>Send a message.</p></li>
+        <li><span class="n" aria-hidden="true">2</span><p>We tell you the nearest place to listen: Bali, Singapore or Malaysia.</p></li>
+        <li><span class="n" aria-hidden="true">3</span><p>Hear it with your own music.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -455,16 +489,23 @@ h3.h3{font:600 26px/1.15 var(--display);margin-bottom:12px}
   <div class="wrap">
     <div class="g">
       <div class="ftr-a">
-        <a class="wm" href="home.html">Alexandria Audio</a>
+        <a class="logo" href="home.html">
+          <img src="../assets/logo-emblem-gold-bright.png" width="467" height="379" loading="lazy" alt="">
+          <span class="wm">Alexandria Audio</span>
+        </a>
         <p class="ftr-tag">Heartfelt Musical Experience… as Intended.</p>
       </div>
       <ul class="ftr-b">
-        <li>Bali, Indonesia</li>
+        <li><span>Bali, Indonesia</span></li>
         <li><a href="https://wa.me/6282147707279">WhatsApp +62 821 4770 7279</a></li>
         <li><a href="mailto:info@alexandriaaudio.com">info@alexandriaaudio.com</a></li>
         <li><a href="#">Instagram @alexandriaaudio</a></li>
       </ul>
       <ul class="ftr-c">
+        <li><a href="atrium.html">Speakers</a></li>
+        <li><a href="#">Gravitas</a></li>
+        <li><a href="#">Story</a></li>
+        <li><a href="#">Hear it</a></li>
         <li><a href="#">Reviews</a></li>
         <li><a href="#">Journal</a></li>
         <li><a href="#">Owner support</a></li>
