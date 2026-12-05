@@ -601,3 +601,22 @@ a.card:hover h3{color:var(--gold-bright)}
   .plate .slot{padding:6px;gap:4px;font-size:10px;line-height:1.5;letter-spacing:.04em}
 }
 .split-b > p.big-p{font-size:clamp(21px,2vw,27px);max-width:32em}
+
+/* home hero, round 4: headline band over a full-width room photograph */
+.hero-w{border-bottom:1px solid var(--hairline-dark)}
+.hero-w-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:48px;align-items:end;padding-top:56px;padding-bottom:44px}
+.hero-w-h .rule{margin-bottom:28px}
+.hero-w .hero-h1{max-width:13.5em}
+.hero-w .sub{font:400 clamp(17px,1.4vw,20px)/1.62 var(--text);color:var(--d-sub);max-width:30em}
+.hero-w .hero-acts{margin-top:26px}
+.hero-w-fig img{width:100%;height:clamp(300px,calc(100vh - 470px),640px);min-height:300px;object-fit:cover;object-position:50% 62%;border-top:1px solid var(--hairline-dark);border-bottom:1px solid var(--hairline-dark)}
+.hero-w-fig figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding-top:4px;padding-bottom:4px;font:400 12px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--d-cap)}
+@media (max-width:860px){
+  .hero-w-top{grid-template-columns:1fr;row-gap:22px;padding-top:36px;padding-bottom:30px}
+  .hero-w .hero-acts .btn{flex:1 1 240px}
+  .hero-w-fig img{height:auto;min-height:0;aspect-ratio:3/2}
+}
+@media (max-width:640px){
+  .hero-w-fig figcaption{letter-spacing:.08em;padding-top:10px;padding-bottom:6px}
+  .hero-w-fig figcaption .tlink{min-height:36px}
+}
