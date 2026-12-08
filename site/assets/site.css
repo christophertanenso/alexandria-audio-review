@@ -620,3 +620,11 @@ a.card:hover h3{color:var(--gold-bright)}
   .hero-w-fig figcaption{letter-spacing:.08em;padding-top:10px;padding-bottom:6px}
   .hero-w-fig figcaption .tlink{min-height:36px}
 }
+
+/* pull quotes scattered down the home page */
+.pq{border-top:1px solid var(--hairline-dark);padding:72px 24px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.pq blockquote{margin:0;max-width:46rem}
+.pq q{quotes:"\201C" "\201D";display:block;font:italic 500 clamp(24px,2.7vw,38px)/1.2 var(--serif);color:var(--d-strong)}
+.pq .attr{display:block;margin-top:20px}
+.pq-more{margin-top:26px}
+@media (max-width:860px){.pq{padding:52px 20px}}
