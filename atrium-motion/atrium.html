@@ -111,6 +111,7 @@
   .foot{max-width:900px;margin:clamp(22px,3vw,40px) auto 0;text-align:center;color:var(--d-cap)}
   .finishes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:1280px;margin:0 auto}
   .finishes figure img{aspect-ratio:8/13}
+  .finishes.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px}
   .finishes figcaption{position:static;background:none;padding:12px 0 0;text-align:center;font:400 12px/1.4 var(--mono);letter-spacing:.14em}
   .band{position:relative;border-top:1px solid var(--hairline-dark)}
   .band-pic{aspect-ratio:auto;min-height:min(62vh,620px);border-left:0;border-right:0}
@@ -127,7 +128,7 @@
     .hero{grid-template-columns:1fr;padding-top:72px}
     .hero-pic{order:-1}
     .hero-pic img{height:62vh}
-    .finishes{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .finishes, .finishes.three{grid-template-columns:repeat(3,minmax(0,1fr))}
     .vents{grid-template-columns:1fr 1fr}
     .vents figure.big{grid-column:1 / -1}
     .grid.three{grid-template-columns:1fr 1fr 1fr}
@@ -175,15 +176,15 @@
 <section class="sec">
   <div class="head">
     <p class="eyebrow">Finishes</p>
-    <h2>Four finishes</h2>
+    <h2>Three colours, one Indonesian veneer</h2>
+    <p class="lead">Mindi veneer, native to Indonesia, in Natural, Coffee or Burgundy.</p>
   </div>
-  <div class="finishes">
-    <figure><img src="shots/finish-beech.webp" width="640" height="1040" loading="lazy" alt="The Atrium with pale beech side panels"><figcaption>Beech</figcaption></figure>
-    <figure><img src="shots/finish-black.webp" width="640" height="1040" loading="lazy" alt="The Atrium with black side panels"><figcaption>Black</figcaption></figure>
-    <figure><img src="shots/finish-red.webp" width="640" height="1040" loading="lazy" alt="The Atrium with red-toned side panels"><figcaption>Red</figcaption></figure>
-    <figure><img src="shots/finish-walnut.webp" width="640" height="1040" loading="lazy" alt="The Atrium with walnut side panels"><figcaption>Walnut</figcaption></figure>
+  <div class="finishes three">
+    <figure><img src="shots/finish-natural.webp" width="640" height="1040" loading="lazy" alt="The Atrium with Natural mindi-veneer side panels, a warm golden tone"><figcaption>Natural</figcaption></figure>
+    <figure><img src="shots/finish-coffee.webp" width="640" height="1040" loading="lazy" alt="The Atrium with Coffee side panels, a dark brown"><figcaption>Coffee</figcaption></figure>
+    <figure><img src="shots/finish-burgundy.webp" width="640" height="1040" loading="lazy" alt="The Atrium with Burgundy side panels, a deep red-brown"><figcaption>Burgundy</figcaption></figure>
   </div>
-  <p class="foot"><span class="confirm">Confirm · finish names; these four are renders, to be replaced by photographs</span></p>
+  <p class="foot"><span class="confirm">Confirm · Coffee and Burgundy tones are guessed; replace renders with photographs. Is black offered?</span></p>
 </section>
 
 <!-- 03 Bali -->
@@ -218,7 +219,7 @@
       <span class="rule" aria-hidden="true"></span>
       <p class="eyebrow">Bass-midrange driver</p>
       <h2>Made for this speaker alone</h2>
-      <p class="lead">90.5 dB a side, 93.5 dB the pair, into 8 ohms. Your amplifier is never asked to fight.</p>
+      <p class="lead">90.5 dB a side, 93.5 dB the pair, into 8 ohms. Ten good watts are enough.</p>
     </div>
   </div>
 </section>
@@ -228,15 +229,14 @@
   <div class="head">
     <p class="eyebrow">The side vents</p>
     <h2>The room has less to argue with</h2>
-    <p class="lead">A vent in each side panel controls where the sound goes. More tolerant of real rooms; tolerant, never immune.</p>
-    <span class="confirm">Confirm · vent wording with Henry</span>
+    <p class="lead">A vent in each side panel limits the reflections from your side walls that blur the image. It can stand near the walls: tolerant of real rooms, never immune.</p>
   </div>
   <div class="vents">
     <figure class="big"><img src="photos/vent-close.webp" width="1200" height="1600" loading="lazy" alt="Close view of a side vent: a brass plate with three slots, set into the wood veneer, with cloth behind"></figure>
     <figure><img src="photos/vent-side.webp" width="668" height="1038" loading="lazy" alt="The Atrium from the side: a full veneered panel with the brass vent near the top"></figure>
     <figure><img src="shots/s05.webp" width="800" height="1000" loading="lazy" alt="The rear of the Atrium with its round bass port"><figcaption>And a bass port behind</figcaption></figure>
   </div>
-  <p class="foot">Keep the vents clear of walls and furnishings.</p>
+  <p class="foot">Keep the vents themselves clear of furnishings.</p>
 </section>
 
 <!-- 07 tune the highs -->
@@ -247,7 +247,7 @@
       <span class="rule" aria-hidden="true"></span>
       <p class="eyebrow">Treble dial</p>
       <h2>Tune the highs to your room</h2>
-      <p class="lead">Four positions on the back. Bright room, turn it down; soft room, leave it be.</p>
+      <p class="lead">Four positions on the back, a quarter of a decibel apart. Small steps, because the ear is sharpest up here.</p>
       <p>The two drivers hand over at 2.1 kHz.</p>
     </div>
   </div>
@@ -270,7 +270,7 @@
       <p class="eyebrow">Inside</p>
       <h2>Birch ply</h2>
       <p class="lead">A braced frame of furniture-grade birch.</p>
-      <span class="confirm">Confirm · the drawing says marine plywood</span>
+      <span class="confirm">Confirm · Henry says "European ply"; birch grade not confirmed</span>
     </div>
     <div class="cap" data-from="0.72" data-to="1.01">
       <p class="eyebrow">Outside</p>
@@ -322,15 +322,17 @@
         <dt>Tweeter</dt><dd>45 mm Dual Piston (25 mm dome, 45 mm cone)</dd>
         <dt>Bass-midrange</dt><dd>220 mm, made for this speaker</dd>
         <dt>Sensitivity</dt><dd>90.5 dB (93.5 dB the pair)</dd>
-        <dt>Impedance</dt><dd>8 Ω nominal</dd>
+        <dt>Impedance</dt><dd>8 Ω nominal, 7.6 Ω minimum <span class="confirm">Confirm · 7.6 or 7 Ω</span></dd>
         <dt>Frequency range</dt><dd>35 Hz – 45 kHz</dd>
         <dt>Crossover</dt><dd>2.1 kHz</dd>
-        <dt>Treble</dt><dd>Four-position rear dial</dd>
+        <dt>Treble</dt><dd>Four-position rear dial, 0.25 dB steps</dd>
+        <dt>Amplifier</dt><dd>10 W or more, of good quality</dd>
+        <dt>Power handling</dt><dd>200 W</dd>
         <dt>Tweeter power</dt><dd>450 W long term · 1,300 W short term (IEC 268-5)</dd>
         <dt>Dimensions</dt><dd>350 × 1028 × 350 mm (W × H × D), without spikes</dd>
-        <dt>Finishes</dt><dd>Beech, Black, Red, Walnut <span class="confirm">Confirm · names</span></dd>
-        <dt>Weight</dt><dd><span class="confirm">Confirm · weight</span></dd>
-        <dt>Warranty</dt><dd><span class="confirm">Confirm · term</span></dd>
+        <dt>Finishes</dt><dd>Mindi veneer in Natural, Coffee or Burgundy</dd>
+        <dt>Shipping</dt><dd>45 kg each in its flight case, 115 × 40 × 42 cm</dd>
+        <dt>Warranty</dt><dd>3 years</dd>
       </dl>
     </div>
   </div>
