@@ -146,14 +146,14 @@
 <section class="after">
   <p class="eyebrow">Prototype notes</p>
   <h2>What this demonstrates</h2>
-  <p>One scroll-driven sequence of 72 pre-rendered frames from the Atrium 3D model: a slow turn from the veneered side to the front, then a push in on the drivers. Copy is lifted from the current Atrium page; nothing here is new product claim.</p>
+  <p>One scroll-driven sequence of 143 pre-rendered frames from the Atrium 3D model: a slow turn from the veneered side to the front, then a push in on the drivers. Copy is lifted from the current Atrium page; nothing here is new product claim.</p>
   <p>The rest of the page (side vents, specifications, price, questions) would follow below as it does today.</p>
 </section>
 </main>
 
 <script>
 (() => {
-  const N = 72;                                    // frames in the sequence
+  const N = 143;                                   // frames in the sequence
   const src = i => `frames/f${String(i).padStart(4, '0')}.webp`;
   const canvas = document.getElementById('seq'), ctx = canvas.getContext('2d');
   const track = document.getElementById('track'), stage = track.querySelector('.stage');
@@ -193,7 +193,7 @@
 
   const load = i => { const im = new Image(); im.decoding = 'async'; im.onload = () => { if (im.decode) im.decode().catch(() => {}); last = ''; render(cur); }; im.src = src(i); imgs[i] = im; };
 
-  if (reduce) { fit(); cur = 39 / (N - 1); load(40); return; }      // still image, text stacked below (see CSS)
+  if (reduce) { const m = Math.round(N * 0.55); fit(); cur = (m - 1) / (N - 1); load(m); return; }      // still image, text stacked below (see CSS)
 
   // key frames first so the scrub is usable at once, then fill in outwards
   const order = [1, N, Math.round(N * 0.55), Math.round(N * 0.28), Math.round(N * 0.78)];
@@ -212,8 +212,9 @@
   };
 
   // The drawn position eases towards the scroll position, so coarse wheel steps and touch flicks glide.
+  let lastTick = 0;
   const tick = () => {
-    rafSeen = true;
+    rafSeen = true; lastTick = performance.now();
     const d = target - cur;
     cur = Math.abs(d) < 0.0004 ? target : cur + d * 0.16;
     render(cur);
@@ -221,6 +222,8 @@
   };
   const kick = () => {
     measure();
+    // watchdog: if the browser stopped delivering animation frames mid-glide, jump to the scroll position and start again
+    if (running && rafSeen && performance.now() - lastTick > 300) { cur = target; render(cur); running = false; }
     if (!running) { running = true; rafSeen = false; requestAnimationFrame(tick);
       setTimeout(() => { if (!rafSeen) { cur = target; render(cur); running = false; } }, 150); }   // browsers that pause rAF
   };
