@@ -97,6 +97,41 @@
     .internal{bottom:auto;top:58px}
     .topbar .btn{position:fixed;right:14px;bottom:14px;z-index:30;background:var(--gold);color:#161009;box-shadow:0 6px 24px rgba(0,0,0,.5)}
   }
+
+  /* ---------- hero: the photograph ---------- */
+  .hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:clamp(16px,4vw,64px);min-height:min(100vh,1040px);min-height:min(100svh,1040px);padding:84px var(--pad) 40px;max-width:1500px;margin:0 auto}
+  .hero-pic{background:none;display:flex;justify-content:center}
+  .hero-pic img{height:min(86vh,1000px);width:auto;aspect-ratio:auto;object-fit:contain}
+  ul.chips{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:0;max-width:30em}
+  ul.chips li{padding:11px 0;border-top:1px solid var(--hairline-dark);font:400 13px/1.5 var(--mono);letter-spacing:.06em;color:var(--d-body)}
+  ul.chips li:last-child{border-bottom:1px solid var(--hairline-dark)}
+  ul.chips b{font:500 clamp(22px,2vw,28px)/1 var(--serif);letter-spacing:0;color:var(--d-strong);margin-right:8px}
+  .head{max-width:900px;margin:0 auto clamp(28px,4vw,56px);text-align:center}
+  .head p{margin-left:auto;margin-right:auto}
+  .foot{max-width:900px;margin:clamp(22px,3vw,40px) auto 0;text-align:center;color:var(--d-cap)}
+  .finishes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:1280px;margin:0 auto}
+  .finishes figure img{aspect-ratio:8/13}
+  .finishes figcaption{position:static;background:none;padding:12px 0 0;text-align:center;font:400 12px/1.4 var(--mono);letter-spacing:.14em}
+  .band{position:relative;border-top:1px solid var(--hairline-dark)}
+  .band-pic{aspect-ratio:auto;min-height:min(62vh,620px);border-left:0;border-right:0}
+  .band-text{position:absolute;left:var(--pad);bottom:clamp(28px,6vw,72px)}
+  .band-text h2{margin-bottom:6px}
+  .feature{background:var(--walnut-2)}
+  .vents{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);gap:10px;max-width:1280px;margin:0 auto;align-items:stretch}
+  .vents figure img{height:100%;aspect-ratio:auto;min-height:320px}
+  .vents figure.big img{aspect-ratio:4/5}
+  .grid.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .cta-block{padding-top:28px}
+  #hear-it figure img{aspect-ratio:4/3}
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;padding-top:72px}
+    .hero-pic{order:-1}
+    .hero-pic img{height:62vh}
+    .finishes{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .vents{grid-template-columns:1fr 1fr}
+    .vents figure.big{grid-column:1 / -1}
+    .grid.three{grid-template-columns:1fr 1fr 1fr}
+  }
 </style>
 <script>
   // Phones and reduced-motion users get stills. ?motion=1 forces the scroll moves for review; ?motion=0 forces stills.
@@ -109,7 +144,7 @@
 </head>
 <body>
 
-<div class="internal">🚩 Internal prototype · INTERIM: new moves are 3-frame previews, full frames rendering · images are 3D renders, not photographs · strip this flag and the Confirm pills before publishing</div>
+<div class="internal">🚩 Internal prototype · INTERIM: exploded view is a 3-frame preview, full frames rendering · images are 3D renders, not photographs · strip this flag and the Confirm pills before publishing</div>
 
 <header class="topbar">
   <span><b>Alexandria Audio</b> · Atrium</span>
@@ -118,262 +153,185 @@
 
 <main>
 
-<!-- 01 hero -->
-<section class="seq" id="hero" style="--len:340vh" data-n="143" data-path="frames/f" data-poster="1" aria-label="The Atrium turning from its veneered side to the front">
-  <div class="stage">
-    <canvas width="1080" height="1350" role="img" aria-label="The Atrium floorstanding loudspeaker: black faceted front with two drivers and a brass Atrium badge, wood-veneer side panel with a brass-trimmed side vent"></canvas>
-    <img class="poster" alt="The Atrium floorstanding loudspeaker, three-quarter view" width="1080" height="1350">
-    <div class="shade"></div>
-    <div class="cap on" data-from="0" data-to="0.62">
-      <p class="eyebrow">Alexandria Audio · Two-way floorstander</p>
-      <h1>Atrium</h1>
-      <p class="lead">Transparency and rhythm from the lowest note to the highest.</p>
-      <p class="price"><b>US$17,200</b> the pair</p>
-      <a class="btn btn-p" href="https://wa.me/6282147707279">Hear it: request a demo on WhatsApp</a>
-      <p class="motion-note">Shown as stills on this device. <a href="?motion=1">Play the scroll moves</a>.</p>
-    </div>
-    <span class="hint">Scroll</span>
-    <div class="progress" aria-hidden="true"><i></i></div>
+<!-- 01 hero: the real photograph -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Alexandria Audio · Two-way floorstander</p>
+    <h1>Atrium</h1>
+    <p class="lead">Transparency and rhythm from the lowest note to the highest.</p>
+    <ul class="chips">
+      <li><b>90.5 dB</b> a side · 93.5 dB the pair</li>
+      <li><b>8 Ω</b> an easy load</li>
+      <li><b>1028 mm</b> tall · 350 × 350 mm footprint</li>
+      <li><b>400 W</b> tweeter power handling <span class="confirm">Confirm · figure</span></li>
+    </ul>
+    <p class="price"><b>US$17,200</b> the pair</p>
+    <a class="btn btn-p" href="https://wa.me/6282147707279">Hear it: request a demo on WhatsApp</a>
   </div>
+  <figure class="hero-pic"><img src="photos/hero.webp" width="689" height="2000" fetchpriority="high" alt="The Atrium floorstanding loudspeaker, three-quarter view: wood-veneer side panel with a brass-trimmed side vent, black faceted front with two drivers and a brass Atrium badge"></figure>
 </section>
 
-<!-- 02 proof -->
+<!-- 02 finishes -->
 <section class="sec">
-  <div class="proof">
-    <blockquote>“seemed to almost leap out of its modest skin”</blockquote>
-    <p>pt.AUDIO · Marc Phillips · 2025 · on the Alexandria Audio Monitor</p>
-    <span class="confirm">Confirm · use a Monitor quote here, or drop the strip</span>
+  <div class="head">
+    <p class="eyebrow">Finishes</p>
+    <h2>Four finishes</h2>
+  </div>
+  <div class="finishes">
+    <figure><img src="shots/finish-beech.webp" width="640" height="1040" loading="lazy" alt="The Atrium with pale beech side panels"><figcaption>Beech</figcaption></figure>
+    <figure><img src="shots/finish-black.webp" width="640" height="1040" loading="lazy" alt="The Atrium with black side panels"><figcaption>Black</figcaption></figure>
+    <figure><img src="shots/finish-red.webp" width="640" height="1040" loading="lazy" alt="The Atrium with red-toned side panels"><figcaption>Red</figcaption></figure>
+    <figure><img src="shots/finish-walnut.webp" width="640" height="1040" loading="lazy" alt="The Atrium with walnut side panels"><figcaption>Walnut</figcaption></figure>
+  </div>
+  <p class="foot"><span class="confirm">Confirm · finish names; these four are renders, to be replaced by photographs</span></p>
+</section>
+
+<!-- 03 Bali -->
+<section class="band">
+  <div class="need band-pic">Photograph needed · a scenic view of Bali</div>
+  <div class="band-text">
+    <p class="eyebrow">The maker</p>
+    <h2>Hand-built in Bali</h2>
+    <p class="lead">Since 2019.</p>
   </div>
 </section>
 
-<!-- 03 maker -->
+<!-- 04 tweeter -->
 <section class="sec">
   <div class="grid">
-    <div class="need">Photograph needed · the workshop in Bali, hands at work</div>
+    <figure><img src="photos/tweeter.webp" width="1200" height="1600" loading="lazy" alt="The Dual Piston tweeter behind its honeycomb grille, held by four brass screws"></figure>
     <div>
       <span class="rule" aria-hidden="true"></span>
-      <p class="eyebrow">The maker</p>
-      <h2>Hand-built in Bali</h2>
-      <p class="lead">High-sensitivity loudspeakers, hand-built in Bali since 2019.</p>
-      <p>Alexandria Audio was founded in Bali in 2019 by Henry Kristanto, with one aim: loudspeakers that let the system disappear and the music arrive.</p>
+      <p class="eyebrow">Dual Piston tweeter</p>
+      <h2>A dome and a cone, acting as one</h2>
+      <p class="lead">Treble with weight behind it, and room to play loud.</p>
+      <p>It handles 400 W continuous. <span class="confirm">Confirm · data sheet says 180 W continuous, 450 W long-term</span></p>
     </div>
   </div>
 </section>
 
-<!-- 04 + 05 drivers -->
-<section class="seq" id="drivers" style="--len:330vh" data-n="3" data-path="seq/drivers/f" data-poster="2" aria-label="The camera moves in on the tweeter, then down to the bass-midrange driver">
-  <div class="stage">
-    <canvas width="864" height="1080" role="img" aria-label="Close views of the Dual Piston tweeter behind its honeycomb grille and the 220 mm bass-midrange driver"></canvas>
-    <img class="poster" alt="The Dual Piston tweeter behind its honeycomb grille" width="864" height="1080">
-    <div class="shade"></div>
-    <div class="cap on" data-from="0" data-to="0.16">
-      <span class="rule" aria-hidden="true"></span>
-      <p class="eyebrow">Drivers</p>
-      <h2>Two drivers, one voice</h2>
-      <span class="confirm">Confirm · heading</span>
-    </div>
-    <div class="cap" data-from="0.30" data-to="0.62">
-      <p class="eyebrow">Dual Piston tweeter</p>
-      <h2>Treble from one point</h2>
-      <p class="lead">Voices and instruments hold their place.</p>
-      <span class="confirm">Confirm · draft line</span>
-    </div>
-    <div class="cap" data-from="0.78" data-to="1.01">
-      <p class="eyebrow">Bass-midrange driver</p>
-      <h2>Made for this speaker alone</h2>
-      <p class="lead">One driver carries the voice range whole.</p>
-      <span class="confirm">Confirm · draft line</span>
-    </div>
-    <div class="progress" aria-hidden="true"><i></i></div>
-  </div>
-</section>
-<section class="sec tight">
-  <div class="grid">
-    <div>
-      <p class="eyebrow">Dual Piston tweeter</p>
-      <ul class="points">
-        <li>A 25 mm dome and a 45 mm cone acting as one source.</li>
-        <li>Reaches 45 kHz.</li>
-      </ul>
-    </div>
-    <div>
-      <p class="eyebrow">Bass-midrange driver</p>
-      <ul class="points">
-        <li>A 220 mm driver, built for this speaker alone.</li>
-        <li>It hands over to the tweeter at 2.1 kHz, above most of the voice.</li>
-        <li>Free-air resonance of 25 Hz.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 06 crossover -->
+<!-- 05 bass-midrange -->
 <section class="sec">
   <div class="grid flip">
-    <div class="pics">
-      <div class="need">Photograph needed · the whole crossover board</div>
-      <div class="need">Photograph needed · close details</div>
-    </div>
+    <figure><img src="photos/woofer.webp" width="684" height="836" loading="lazy" alt="The 220 mm bass-midrange driver set in the Atrium's black front plate, above the brass Atrium badge"></figure>
     <div>
       <span class="rule" aria-hidden="true"></span>
-      <p class="eyebrow">Crossover</p>
-      <h2>What joins the two</h2>
-      <p class="lead">Two drivers need few parts, so each part can be a better one. <span class="confirm">Confirm · draft line</span></p>
-      <ul class="points">
-        <li>One handover, at 2.1 kHz.</li>
-        <li>Single-wired by design: one pair of posts, one signal path.</li>
-        <li>Hand-assembled; pairs matched. <span class="confirm">Confirm · only if true</span></li>
-      </ul>
+      <p class="eyebrow">Bass-midrange driver</p>
+      <h2>Made for this speaker alone</h2>
+      <p class="lead">90.5 dB a side, 93.5 dB the pair, into 8 ohms. Your amplifier is never asked to fight.</p>
     </div>
   </div>
 </section>
 
-<!-- 07 room -->
-<section class="seq" id="room" style="--len:330vh" data-n="3" data-path="seq/room/f" data-poster="2" aria-label="The camera circles from the side vent round to the rear bass port">
-  <div class="stage">
-    <canvas width="864" height="1080" role="img" aria-label="The brass-trimmed side vent in the veneered side panel, then the round bass port on the rear"></canvas>
-    <img class="poster" alt="The brass-trimmed side vent in the veneered side panel" width="864" height="1080">
-    <div class="shade"></div>
-    <div class="cap on" data-from="0" data-to="0.22">
-      <span class="rule" aria-hidden="true"></span>
-      <p class="eyebrow">Room</p>
-      <h2>Made for a real room</h2>
-      <p class="lead">More tolerant of ordinary rooms and placement: tolerant, never immune.</p>
-      <span class="confirm">Confirm · draft line</span>
-    </div>
-    <div class="cap" data-from="0.34" data-to="0.60">
-      <p class="eyebrow">Side vents</p>
-      <h2>A vent in each side</h2>
-      <p class="lead">So the room has less to argue with.</p>
-      <span class="confirm">Confirm · vent wording with Henry</span>
-    </div>
-    <div class="cap" data-from="0.82" data-to="1.01">
-      <p class="eyebrow">Bass port</p>
-      <h2>And a port behind</h2>
-      <p class="lead">A two-way that reaches 35 Hz.</p>
-    </div>
-    <div class="progress" aria-hidden="true"><i></i></div>
+<!-- 06 side vents: the lead feature -->
+<section class="sec feature">
+  <div class="head">
+    <p class="eyebrow">The side vents</p>
+    <h2>The room has less to argue with</h2>
+    <p class="lead">A vent in each side panel controls where the sound goes. More tolerant of real rooms; tolerant, never immune.</p>
+    <span class="confirm">Confirm · vent wording with Henry</span>
   </div>
+  <div class="vents">
+    <figure class="big"><img src="photos/vent-close.webp" width="1200" height="1600" loading="lazy" alt="Close view of a side vent: a brass plate with three slots, set into the wood veneer, with cloth behind"></figure>
+    <figure><img src="photos/vent-side.webp" width="668" height="1038" loading="lazy" alt="The Atrium from the side: a full veneered panel with the brass vent near the top"></figure>
+    <figure><img src="shots/s05.webp" width="800" height="1000" loading="lazy" alt="The rear of the Atrium with its round bass port"><figcaption>And a bass port behind</figcaption></figure>
+  </div>
+  <p class="foot">Keep the vents clear of walls and furnishings.</p>
 </section>
-<section class="sec tight">
+
+<!-- 07 tune the highs -->
+<section class="sec">
   <div class="grid">
+    <figure><img src="photos/rear-plate.webp" width="1200" height="1600" loading="lazy" alt="The Atrium's rear plate: a black treble dial with four marked positions above the engraved Alexandria Audio mark and the binding posts"></figure>
     <div>
-      <p class="eyebrow">In your room</p>
-      <h2>Where to put it</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="eyebrow">Treble dial</p>
+      <h2>Tune the highs to your room</h2>
+      <p class="lead">Four positions on the back. Bright room, turn it down; soft room, leave it be.</p>
+      <p>The two drivers hand over at 2.1 kHz.</p>
     </div>
-    <ul class="points">
-      <li>The side vents are part of how the Atrium controls where its sound goes. <span class="confirm">Confirm · vent wording</span></li>
-      <li>It has a bass port as well as its side vents. <span class="confirm">Confirm · how the two work together</span></li>
-      <li>Give it 20 cm from the walls and keep the vents clear; the room still counts.</li>
-    </ul>
   </div>
 </section>
 
-<!-- 08 cabinet -->
+<!-- 08 cabinet: the one scroll-driven move -->
 <section class="seq" id="cabinet" style="--len:380vh" data-n="3" data-path="seq/exploded/f" data-poster="2" aria-label="The Atrium comes apart to show its internal frame, then closes again">
   <div class="stage">
     <canvas width="864" height="1080" role="img" aria-label="The Atrium drawn apart: drivers, front plate, baffle, birch brace frame, side panels, rear panel, top panel, plinth and spikes"></canvas>
-    <img class="poster" alt="The Atrium drawn apart to show its internal brace frame" width="864" height="1080">
+    <img class="poster" alt="The Atrium drawn apart to show its internal birch frame" width="864" height="1080">
     <div class="shade"></div>
     <div class="cap on" data-from="0" data-to="0.24">
       <span class="rule" aria-hidden="true"></span>
       <p class="eyebrow">Cabinet</p>
-      <h2>How it is built</h2>
-      <p class="lead">You hear the drivers and not the box.</p>
-      <span class="confirm">Confirm · draft line</span>
+      <h2>Every material is part of the tuning</h2>
+      <p class="lead">So you hear the music and not the box.</p>
+      <p class="motion-note">Shown as a still on this device. <a href="?motion=1">Play the move</a>.</p>
     </div>
-    <div class="cap" data-from="0.38" data-to="0.66">
+    <div class="cap" data-from="0.36" data-to="0.66">
       <p class="eyebrow">Inside</p>
-      <h2>A braced birch frame</h2>
-      <p class="lead">Five cross-braces tie the panels together.</p>
-      <span class="confirm">Confirm · birch grade</span>
+      <h2>Birch ply</h2>
+      <p class="lead">A braced frame of furniture-grade birch.</p>
+      <span class="confirm">Confirm · the drawing says marine plywood</span>
     </div>
-    <div class="cap" data-from="0.84" data-to="1.01">
+    <div class="cap" data-from="0.72" data-to="1.01">
       <p class="eyebrow">Outside</p>
-      <h2>Leather, veneer, aluminium</h2>
-      <p class="lead">Each panel finished on its own, then assembled.</p>
+      <h2>Aluminium and vegan leather</h2>
+      <p class="lead">Aluminium top, base and baffle plate. Vegan leather over the front.</p>
     </div>
     <div class="progress" aria-hidden="true"><i></i></div>
   </div>
 </section>
 <section class="sec tight">
-  <div class="grid flip">
-    <div class="pics">
-      <figure><img src="shots/s10.webp" alt="The faceted front baffle wrapped in black synthetic leather" loading="lazy" width="800" height="1000"><figcaption>Wrapped baffle</figcaption></figure>
-      <figure><img src="shots/s08.webp" alt="Low view of the plinth and its spikes" loading="lazy" width="800" height="1000"><figcaption>Plinth and spikes</figcaption></figure>
-    </div>
-    <ul class="points">
-      <li>The baffle is wrapped in synthetic leather, which damps the panel beneath. <span class="confirm">Confirm · "vegan" or "synthetic"</span></li>
-      <li>Managed Resonance: each panel is given a different resonance, so no single one is left to dominate. A principle of construction, not a measurement.</li>
-      <li>Every wooden part inside is birch plywood with furniture-grade faces. <span class="confirm">Confirm · the drawing says marine plywood</span></li>
-      <li>A metal plinth on four spikes gives a rigid, wobble-free stance. <span class="confirm">Confirm · solid aluminium</span></li>
-    </ul>
+  <div class="grid three">
+    <figure><img src="photos/top-panel.webp" width="1200" height="1600" loading="lazy" alt="The brushed black aluminium top panel with the Alexandria Audio mark engraved"><figcaption>Aluminium top</figcaption></figure>
+    <figure><img src="shots/s10.webp" width="800" height="1000" loading="lazy" alt="The faceted front baffle wrapped in black vegan leather"><figcaption>Vegan leather</figcaption></figure>
+    <figure><img src="shots/s08.webp" width="800" height="1000" loading="lazy" alt="Low view of the aluminium plinth and its spikes"><figcaption>Aluminium base</figcaption></figure>
   </div>
+  <p class="foot">Managed Resonance: each panel is given a different resonance, so no single one is left to dominate. A principle of construction, not a measurement.</p>
 </section>
 
-<!-- 09 finish -->
-<section class="sec">
-  <div class="grid">
-    <div class="pics">
-      <figure><img src="shots/s12.webp" alt="The figured wood veneer of the side panel" loading="lazy" width="800" height="1000"><figcaption>Veneer</figcaption></figure>
-      <figure><img src="shots/s09.webp" alt="The brushed black aluminium top panel with the engraved Alexandria Audio mark" loading="lazy" width="800" height="1000"><figcaption>Top panel</figcaption></figure>
-    </div>
-    <div>
-      <span class="rule" aria-hidden="true"></span>
-      <p class="eyebrow">Finish</p>
-      <h2>Wood, leather and metal</h2>
-      <p class="lead">Real wood and machined metal, made to be lived with. <span class="confirm">Confirm · draft line</span></p>
-      <ul class="points">
-        <li>A veneered timber column.</li>
-        <li>An 8 mm aluminium top panel, anodised black, with the Alexandria Audio mark engraved.</li>
-        <li>Finishes available. <span class="confirm">Confirm · finish list</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 10 living with it -->
+<!-- 09 binding posts -->
 <section class="sec">
   <div class="grid flip">
-    <div class="pics">
-      <figure><img src="shots/s06.webp" alt="The treble dial on the rear plate with four etched positions" loading="lazy" width="800" height="1000"><figcaption>Treble dial</figcaption></figure>
-      <figure><img src="shots/s07.webp" alt="The pair of white binding posts at the foot of the rear plate" loading="lazy" width="800" height="1000"><figcaption>Binding posts</figcaption></figure>
-    </div>
+    <figure><img src="photos/posts.webp" width="1200" height="1600" loading="lazy" alt="The pair of white binding posts on the Atrium's rear plate"></figure>
     <div>
       <span class="rule" aria-hidden="true"></span>
-      <p class="eyebrow">Living with it</p>
-      <h2>Set up for your room and your amplifier</h2>
-      <p class="lead">A four-position treble dial, to suit the room you actually have.</p>
-      <ul class="points">
-        <li>In a room of tile, glass and hard furniture, a lower setting does what a wall of absorption would do, and reversibly.</li>
-        <li>One pair of binding posts that take spade lugs, 4 mm banana plugs or bare wire, with a cap that clicks when tight.</li>
-        <li>90.5 dB into an even 8 ohms; valve amplifiers of modest power are welcome. <span class="confirm">Confirm · minimum impedance</span></li>
-      </ul>
+      <p class="eyebrow">Connection</p>
+      <h2>WBT binding posts</h2>
+      <p class="lead">Spades, bananas or bare wire. They click when tight.</p>
     </div>
   </div>
 </section>
 
-<!-- 11 close -->
-<section class="sec">
+<!-- 10 hear it + specifications -->
+<section class="sec" id="hear-it">
   <div class="grid">
-    <div class="pics one">
-      <figure><img src="shots/s11.webp" alt="The Atrium, front three-quarter view" loading="lazy" width="800" height="1000"></figure>
+    <div>
+      <figure><img src="photos/show.webp" width="1200" height="900" loading="lazy" alt="An Atrium on show: black faceted front, veneered side with brass vent"></figure>
+      <div class="cta-block">
+        <span class="rule" aria-hidden="true"></span>
+        <h2>Hear it</h2>
+        <p>In Indonesia direct, in Singapore at Artisan Acoustics, in Malaysia at Uniq Fidelity.</p>
+        <p class="price"><b>US$17,200</b> the pair</p>
+        <a class="btn btn-p" href="https://wa.me/6282147707279">Request a demo on WhatsApp</a>
+      </div>
     </div>
     <div>
-      <span class="rule" aria-hidden="true"></span>
-      <p class="eyebrow">Atrium</p>
-      <h2>Hear it</h2>
+      <p class="eyebrow">Specifications</p>
       <dl class="ledger">
-        <dt>Sensitivity</dt><dd>90.5 dB</dd>
+        <dt>Design</dt><dd>Two-way bass reflex floorstander</dd>
+        <dt>Tweeter</dt><dd>45 mm Dual Piston (25 mm dome, 45 mm cone)</dd>
+        <dt>Bass-midrange</dt><dd>220 mm, made for this speaker</dd>
+        <dt>Sensitivity</dt><dd>90.5 dB (93.5 dB the pair)</dd>
         <dt>Impedance</dt><dd>8 Ω nominal</dd>
         <dt>Frequency range</dt><dd>35 Hz – 45 kHz</dd>
         <dt>Crossover</dt><dd>2.1 kHz</dd>
-        <dt>Dimensions</dt><dd><span class="confirm">Confirm · dimensions</span></dd>
+        <dt>Treble</dt><dd>Four-position rear dial</dd>
+        <dt>Tweeter power</dt><dd><span class="confirm">Confirm · 400 W, 180 W or 450 W</span></dd>
+        <dt>Dimensions</dt><dd>350 × 1028 × 350 mm (W × H × D), without spikes</dd>
+        <dt>Finishes</dt><dd>Beech, Black, Red, Walnut <span class="confirm">Confirm · names</span></dd>
+        <dt>Weight</dt><dd><span class="confirm">Confirm · weight</span></dd>
         <dt>Warranty</dt><dd><span class="confirm">Confirm · term</span></dd>
       </dl>
-      <p>Hear it in Indonesia direct, in Singapore at Artisan Acoustics, in Malaysia at Uniq Fidelity.</p>
-      <p class="price"><b>US$17,200</b> the pair</p>
-      <a class="btn btn-p" href="https://wa.me/6282147707279">Request a demo on WhatsApp</a>
     </div>
   </div>
 </section>
