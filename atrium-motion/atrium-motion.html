@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Atrium · motion version · Alexandria Audio</title>
+<meta name="description" content="The Alexandria Audio Atrium: a two-way floorstander, 90.5 dB and 8 ohms, hand-built in Bali. Specifications, price and where to hear it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site/assets/site.css">
+<style>
+  /* page-specific additions to the site stylesheet */
+  .hprice{font:400 13px/1.6 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--d-body);margin-top:22px}
+  .hprice b{font-weight:400;color:var(--gold-bright)}
+  .figs .fig{padding:2px 30px}
+  .figs .fig .v{font-size:32px}
+  .h3{font:500 clamp(26px,2.6vw,36px)/1.12 var(--serif);color:var(--paper);margin-bottom:20px}
+  .body{font-size:19px;max-width:30em}
+  .body + .body{margin-top:14px}
+
+  /* picture beside a few words */
+  .duo{align-items:center}
+  .duo + .duo{margin-top:96px}
+  .d-fig{grid-column:1 / span 5}
+  .d-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--hairline-dark)}
+  .d-fig img[src*="woofer-solo"]{aspect-ratio:1/1}
+  .d-text{grid-column:7 / span 5}
+  .duo.flip .d-fig{grid-column:8 / span 5;grid-row:1}
+  .duo.flip .d-text{grid-column:2 / span 5;grid-row:1}
+  .d-text .h2{margin-bottom:26px}
+  .cap .confirm{margin-left:10px;font-size:10.5px}
+
+  /* three plates, then the principle */
+  .trio figure{grid-column:span 4}
+  .trio img,.fin img{width:100%;border:1px solid var(--hairline-dark)}
+  .trio img{aspect-ratio:4/5;object-fit:cover}
+  .mr{grid-column:4 / span 7;margin-top:88px}
+  .mr .rule{margin-bottom:26px}
+  .mr p{font:300 clamp(20px,1.9vw,26px)/1.5 var(--text);color:var(--d-strong)}
+
+  /* finishes, on paper */
+  .fin figure{grid-column:span 3}
+  .fin img{aspect-ratio:8/13;object-fit:cover;border-color:var(--hairline)}
+  .paper .sec-head .lead{color:var(--ink-soft)}
+  .fin-note{margin-top:34px}
+
+  .vent-plate{margin-top:120px;align-items:center}
+  .vents-after .vent-plate{margin-top:0}
+  .vent-plate .plate-d svg{width:100%;height:auto;display:block}
+  .close-fig{max-width:420px;margin:0 auto 72px}
+  .close-fig img{width:100%;height:auto}
+  .ed-body .slot{width:100%}
+
+  /* the scroll-driven move */
+  .seq{position:relative;height:var(--len,380vh);background:var(--walnut-2);border-top:1px solid var(--hairline-dark);border-bottom:1px solid var(--hairline-dark)}
+  .stage{position:sticky;top:60px;height:calc(100vh - 60px);height:calc(100svh - 60px);overflow:hidden}
+  .stage .wrap{position:relative;height:100%}
+  .seq canvas,.seq .poster{position:absolute;top:0;right:64px;height:100%;aspect-ratio:4/5;max-width:58%;object-fit:contain}
+  .seq .poster{display:none}
+  .scap{position:absolute;left:64px;top:50%;width:min(460px,38%);transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+  .scap.on{opacity:1;visibility:visible}
+  .scap .h2{margin-bottom:22px}
+  .progress{position:absolute;left:64px;bottom:40px;width:220px;height:1px;background:var(--hairline-dark)}
+  .progress i{display:block;height:100%;width:100%;background:var(--gold-bright);transform:scaleX(0);transform-origin:0 50%}
+  .motion-note{display:none;margin-top:18px;font:400 12px/1.6 var(--mono);letter-spacing:.08em;color:var(--d-cap)}
+  html.still .seq{height:auto}
+  html.still .stage{position:relative;top:auto;height:auto;overflow:visible;padding:88px 0}
+  html.still .seq canvas{display:none}
+  html.still .seq .poster{display:block;position:relative;right:auto;height:auto;width:min(520px,100%);max-width:100%;margin:0 auto 40px}
+  html.still .scap{position:relative;left:auto;top:auto;transform:none;opacity:1;visibility:visible;width:auto;max-width:560px;margin:0 auto 34px}
+  html.still .progress{display:none}
+  html.still .motion-note{display:block}
+
+  @media (max-width:900px){
+    .figs{flex-wrap:wrap}
+    .d-fig,.d-text,.duo.flip .d-fig,.duo.flip .d-text{grid-column:1 / -1;grid-row:auto}
+    .d-text{margin-top:28px}
+    .duo + .duo{margin-top:64px}
+    .trio figure{grid-column:span 4}
+    .fin figure{grid-column:span 6;margin-bottom:24px}
+    .mr{grid-column:1 / -1;margin-top:56px}
+    .vent-plate{margin-top:64px}
+    .scap,.progress{left:24px}
+    .seq canvas{right:24px}
+  }
+  @media (max-width:600px){
+    .trio figure{grid-column:1 / -1;margin-bottom:24px}
+    .close-fig{max-width:300px;margin-bottom:48px}
+  }
+</style>
+<script>
+  // Phones and reduced-motion users get stills. ?motion=1 forces the scroll moves for review; ?motion=0 forces stills.
+  (function () {
+    var m = new URLSearchParams(location.search).get('motion');
+    var auto = matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(max-width: 760px)').matches;
+    if (m === '0' || (auto && m !== '1')) document.documentElement.classList.add('still');
+  })();
+</script>
+</head>
+<body class="has-bbar">
+
+<a class="skip" href="#content">Skip to content</a>
+
+<div class="strip" role="note" aria-label="Internal review notice">
+  <div class="wrap">
+    <span class="lab">Review build · not for publication · motion version: four scroll-driven moves · product images include 3D renders · <b>Confirm</b> tags and dashed slots come out before launch</span>
+    <span class="lk"><a href="../site/sitemap.html">All pages</a></span>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="notice">
+    <div class="wrap">
+      <span>Hi-End Asia Singapore · 17–19 December 2026 · Room 334 · Richard H. Mak speaks in our room, Saturday 4pm</span>
+      <a href="../site/hi-end-asia.html"><span>Show details</span></a>
+    </div>
+  </div>
+  <div class="wrap head-row">
+    <a class="logo" href="../site/index.html">
+      <img src="../site/assets/img/logo-emblem-gold-bright.png" width="467" height="379" alt="">
+      <span class="wordmark"><span>Alexandria</span> <span>Audio</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+            <li><a class="item" href="../site/speakers/index.html" aria-current="page">Speakers</a></li>
+            <li><a class="item" href="../site/gravitas.html">Gravitas</a></li>
+            <li><a class="item" href="../site/story.html">Story</a></li>
+            <li><a class="item" href="../site/hear-it.html">Hear it</a></li>
+      </ul>
+      <a class="btn btn-s" href="https://wa.me/6282147707279">WhatsApp</a>
+    </nav>
+    <div class="m-act">
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav class="menu-panel" aria-label="Primary, phone">
+          <ul>
+            <li><a href="../site/speakers/index.html" aria-current="page">Speakers</a></li>
+            <li><a href="../site/gravitas.html">Gravitas</a></li>
+            <li><a href="../site/story.html">Story</a></li>
+            <li><a href="../site/hear-it.html">Hear it</a></li>
+          </ul>
+        </nav>
+      </details>
+      <a class="btn btn-s" href="https://wa.me/6282147707279">WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<nav class="pbar" aria-label="Atrium sections">
+  <div class="wrap">
+    <span class="pname">Atrium</span>
+    <ul>
+      <li><a href="#side-vents">Side vents</a></li>
+      <li><a href="#drivers">Drivers</a></li>
+      <li><a href="#design">Design</a></li>
+      <li><a href="#finishes">Finishes</a></li>
+      <li><a href="#specifications"><span class="lg">Specifications</span><span class="sm">Specs</span></a></li>
+      <li><a href="#price">Price</a></li>
+    </ul>
+    <div class="act"><a class="btn btn-s" href="https://wa.me/6282147707279">WhatsApp</a></div>
+  </div>
+</nav>
+
+<main id="content">
+
+<div class="phero-end">
+  <div class="wrap phero">
+    <div class="band">
+      <p class="eyebrow"><span>Alexandria Audio</span> <i aria-hidden="true">·</i> <span>Two-way floorstander</span></p>
+      <div>
+        <h1 class="pname-xl">Atrium</h1>
+        <p class="pos">Transparency and rhythm from the lowest note to the highest.</p>
+        <p class="hprice"><b>US$17,200</b> the pair</p>
+      </div>
+    </div>
+    <figure class="pfig">
+      <img src="photos/hero.webp" width="689" height="2000" fetchpriority="high" alt="The Atrium floorstanding loudspeaker, three-quarter view: wood-veneer side panel with a brass-trimmed side vent, black faceted front with two drivers and a brass Atrium badge">
+    </figure>
+    <section class="action" aria-label="Key figures and demo request">
+      <ul class="figs">
+        <li class="fig"><span class="v">90.5 dB</span><span class="k">A side · 93.5 the pair</span></li>
+        <li class="fig"><span class="v">8 Ω</span><span class="k">Nominal</span></li>
+        <li class="fig"><span class="v">450 W</span><span class="k">Tweeter, long term</span></li>
+        <li class="fig"><span class="v">1028 mm</span><span class="k">Tall · 350 × 350 base</span></li>
+      </ul>
+      <a class="btn btn-p" href="https://wa.me/6282147707279">Request a demo on WhatsApp</a>
+    </section>
+  </div>
+</div>
+
+<section class="seq" id="overview" style="--len:300vh" data-n="143" data-path="frames/f" data-poster="1" aria-label="The Atrium turns from its veneered side to the front">
+  <div class="stage">
+    <div class="wrap">
+      <canvas width="864" height="1080" role="img" aria-label="The Atrium turning: veneered side with brass vent, then the black faceted front with two drivers"></canvas>
+      <img class="poster" alt="The Atrium turning: veneered side with brass vent, then the black faceted front with two drivers" width="864" height="1080">
+      <div class="scap on" data-from="0" data-to="0.45">
+        <p class="eyebrow" style="margin-bottom:16px">Overview</p>
+        <h2 class="h2">A two-way, made for a real room</h2>
+        <p class="body">Built around a bass-midrange driver made for this speaker alone, a Dual Piston tweeter and a managed-resonance cabinet.</p>
+        <p class="motion-note">Shown as a still on this device. <a href="?motion=1">Play the move</a>.</p>
+      </div>
+      <div class="scap" data-from="0.55" data-to="1.01">
+        <p class="eyebrow" style="margin-bottom:16px">Overview</p>
+        <h2 class="h2">Engineered for an ordinary, furnished room</h2>
+        <p class="body">Not a laboratory.</p>
+      </div>
+      <div class="progress" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="seq" id="side-vents" style="--len:340vh" data-n="90" data-path="seq/room/f" data-poster="40" aria-label="The camera circles from a side vent round to the rear bass port">
+  <div class="stage">
+    <div class="wrap">
+      <canvas width="864" height="1080" role="img" aria-label="A side vent in the veneered panel, then the bass port on the rear of the cabinet"></canvas>
+      <img class="poster" alt="A side vent in the veneered panel, then the bass port on the rear of the cabinet" width="864" height="1080">
+      <div class="scap on" data-from="0" data-to="0.24">
+        <p class="eyebrow" style="margin-bottom:16px">Side vents</p>
+        <h2 class="h2">The room has less to argue with</h2>
+        <p class="body">A vent in each side panel limits the reflections from your side walls, so voices and instruments keep their place.</p>
+        <p class="motion-note">Shown as a still on this device. <a href="?motion=1">Play the move</a>.</p>
+      </div>
+      <div class="scap" data-from="0.34" data-to="0.62">
+        <p class="eyebrow" style="margin-bottom:16px">Side vents</p>
+        <h2 class="h2">A vent in each side</h2>
+        <p class="body">The Atrium can stand near the walls: tolerant of real rooms, never immune.</p>
+      </div>
+      <div class="scap" data-from="0.8" data-to="1.01">
+        <p class="eyebrow" style="margin-bottom:16px">Bass port</p>
+        <h2 class="h2">And a port behind</h2>
+        <p class="body">It carries the Atrium down to 35 Hz.</p>
+      </div>
+      <div class="progress" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec flush vents-after" aria-label="Where the sound goes">
+  <div class="wrap grid vent-plate">
+    <figure class="plate-d">
+      <svg viewBox="0 0 640 400" role="img" aria-label="Plan view: sound leaving the front of the Atrium in a forward window, with little sent towards the side walls">
+        <g fill="none" stroke="var(--gold-bright)" stroke-width="1.3" stroke-linecap="round"><path d="M294.0 296.1 A34 34 0 0 1 346.0 296.1"/><path d="M282.0 285.5 A50 50 0 0 1 358.0 285.5"/><path d="M270.3 274.5 A66 66 0 0 1 369.7 274.5"/><path d="M258.9 263.3 A82 82 0 0 1 381.1 263.3"/><path d="M247.6 251.9 A98 98 0 0 1 392.4 251.9"/><path d="M236.6 240.3 A114 114 0 0 1 403.4 240.3"/><path d="M225.9 228.3 A130 130 0 0 1 414.1 228.3"/><path d="M215.3 216.2 A146 146 0 0 1 424.7 216.2"/><path d="M205.0 203.8 A162 162 0 0 1 435.0 203.8"/><path d="M195.0 191.3 A178 178 0 0 1 445.0 191.3"/><path d="M185.2 178.4 A194 194 0 0 1 454.8 178.4"/><path d="M175.7 165.4 A210 210 0 0 1 464.3 165.4"/><path d="M166.4 152.2 A226 226 0 0 1 473.6 152.2"/><path d="M157.4 138.7 A242 242 0 0 1 482.6 138.7"/><path d="M148.7 125.1 A258 258 0 0 1 491.3 125.1"/><path d="M140.2 111.2 A274 274 0 0 1 499.8 111.2"/></g>
+        <g fill="none" stroke="var(--gold-bright)" stroke-width="1" stroke-dasharray="2 5" opacity=".45"><path d="M270.3 312.8 A50 50 0 0 1 275.9 294.5"/><path d="M364.1 294.5 A50 50 0 0 1 369.7 312.8"/><path d="M238.4 309.4 A82 82 0 0 1 247.6 279.5"/><path d="M392.4 279.5 A82 82 0 0 1 401.6 309.4"/><path d="M206.6 306.1 A114 114 0 0 1 219.3 264.5"/><path d="M420.7 264.5 A114 114 0 0 1 433.4 306.1"/><path d="M174.8 302.7 A146 146 0 0 1 191.1 249.5"/><path d="M448.9 249.5 A146 146 0 0 1 465.2 302.7"/><path d="M143.0 299.4 A178 178 0 0 1 162.8 234.4"/><path d="M477.2 234.4 A178 178 0 0 1 497.0 299.4"/><path d="M111.2 296.0 A210 210 0 0 1 134.6 219.4"/><path d="M505.4 219.4 A210 210 0 0 1 528.8 296.0"/></g>
+        <g fill="none" stroke="var(--d-cap)" stroke-width="1">
+          <path d="M40 24 V376"/><path d="M600 24 V376"/>
+          <path d="M320 318 V30" stroke-dasharray="4 6" opacity=".7"/>
+        </g>
+        <path d="M292 318 H348 L338 376 H302 Z" fill="var(--walnut)" stroke="var(--gold-bright)" stroke-width="1.5"/>
+        <g font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2.4" fill="var(--d-cap)">
+          <text x="52" y="40">SIDE WALL</text><text x="588" y="40" text-anchor="end">SIDE WALL</text>
+          <text x="320" y="22" text-anchor="middle">TO THE LISTENER</text>
+          <text x="320" y="396" text-anchor="middle">ATRIUM, FROM ABOVE</text>
+        </g>
+      </svg>
+      <figcaption class="cap"><b>Fig. I</b> · Where the sound goes · a sketch of the idea, not a measurement <span class="confirm">Confirm · with Henry</span></figcaption>
+    </figure>
+    <ol class="notes">
+      <li><span class="n">1</span><p><strong>Forward,</strong> towards you: the music.</p></li>
+      <li><span class="n">2</span><p><strong>Sideways,</strong> towards the walls: as little as the vents can manage.</p></li>
+      <li><span class="n">3</span><p><strong>Behind,</strong> a bass port carries it down to 35 Hz.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="seq" id="drivers" style="--len:330vh" data-n="80" data-path="seq/drivers/f" data-poster="36" aria-label="The camera moves in on the tweeter, then down to the bass-midrange driver">
+  <div class="stage">
+    <div class="wrap">
+      <canvas width="864" height="1080" role="img" aria-label="Close views of the Dual Piston tweeter behind its honeycomb grille and the 220 mm bass-midrange driver"></canvas>
+      <img class="poster" alt="Close views of the Dual Piston tweeter behind its honeycomb grille and the 220 mm bass-midrange driver" width="864" height="1080">
+      <div class="scap on" data-from="0" data-to="0.18">
+        <p class="eyebrow" style="margin-bottom:16px">Drivers</p>
+        <h2 class="h2">Two drivers, one voice</h2>
+        <p class="motion-note">Shown as a still on this device. <a href="?motion=1">Play the move</a>.</p>
+      </div>
+      <div class="scap" data-from="0.3" data-to="0.62">
+        <p class="eyebrow" style="margin-bottom:16px">Dual Piston tweeter</p>
+        <h2 class="h2">A dome and a cone, acting as one</h2>
+        <p class="body">Treble with weight behind it, and room to play loud.</p>
+      </div>
+      <div class="scap" data-from="0.78" data-to="1.01">
+        <p class="eyebrow" style="margin-bottom:16px">Bass-midrange driver</p>
+        <h2 class="h2">Made for this speaker alone</h2>
+        <p class="body">90.5 dB a side, 93.5 dB the pair, into 8 ohms. Ten good watts are enough.</p>
+      </div>
+      <div class="progress" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec flush" aria-label="The two drivers">
+  <div class="wrap">
+    <div class="grid duo">
+      <figure class="d-fig">
+        <img src="shots/tweeter-render.webp" width="800" height="1000" loading="lazy" alt="The Dual Piston tweeter behind its honeycomb grille, held by four brass screws">
+        <figcaption class="cap"><b>Plate II</b> · Dual Piston tweeter</figcaption>
+      </figure>
+      <div class="d-text">
+        <h3 class="h3">A dome and a cone, acting as one</h3>
+        <p class="body">Treble with weight behind it, and room to play loud: 450 W long term, 1,300 W short term.</p>
+      </div>
+    </div>
+    <div class="grid duo flip">
+      <figure class="d-fig">
+        <img src="shots/woofer-solo.webp" width="1000" height="1000" loading="lazy" alt="The 220 mm bass-midrange driver on its own: paper cone, rubber surround, cast frame and motor">
+        <figcaption class="cap"><b>Plate III</b> · Bass-midrange driver, 220 mm</figcaption>
+      </figure>
+      <div class="d-text">
+        <h3 class="h3">Made for this speaker alone</h3>
+        <p class="body">90.5 dB a side, 93.5 dB the pair, into 8 ohms. Ten good watts are enough.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec panel" id="treble" aria-labelledby="tr-h">
+  <div class="wrap grid duo">
+    <figure class="d-fig">
+      <img src="shots/s06.webp" width="800" height="1000" loading="lazy" alt="The treble dial on the Atrium's rear plate, with four marked positions">
+      <figcaption class="cap"><b>Plate IV</b> · Treble dial <span class="confirm">Render · photograph to come</span></figcaption>
+    </figure>
+    <div class="d-text">
+      <p class="eyebrow" style="margin-bottom:16px">Treble dial</p>
+      <h2 class="h2" id="tr-h">Tune the highs to your room</h2>
+      <p class="body">Four positions on the back, a quarter of a decibel apart. Small steps, because the ear is sharpest up here.</p>
+      <p class="body">The two drivers hand over at 2.1 kHz.</p>
+    </div>
+  </div>
+</section>
+
+<!-- the one scroll-driven move -->
+<section class="seq" id="design" style="--len:380vh" data-n="100" data-path="seq/exploded/f" data-poster="50" aria-label="The Atrium comes apart to show its internal frame, then closes again">
+  <div class="stage">
+    <div class="wrap">
+      <canvas width="864" height="1080" role="img" aria-label="The Atrium drawn apart: drivers, front plate, baffle, plywood brace frame, side panels, rear panel, top panel, plinth and spikes"></canvas>
+      <img class="poster" alt="The Atrium drawn apart to show its internal plywood frame" width="864" height="1080">
+      <div class="scap on" data-from="0" data-to="0.24">
+        <p class="eyebrow" style="margin-bottom:16px">Design</p>
+        <h2 class="h2">Every material is part of the tuning</h2>
+        <p class="body">So you hear the music and not the box.</p>
+        <p class="motion-note">Shown as a still on this device. <a href="?motion=1">Play the move</a>.</p>
+      </div>
+      <div class="scap" data-from="0.36" data-to="0.66">
+        <p class="eyebrow" style="margin-bottom:16px">Inside</p>
+        <h2 class="h2">European ply</h2>
+        <p class="body">A braced frame, five cross-braces tall.</p>
+      </div>
+      <div class="scap" data-from="0.72" data-to="1.01">
+        <p class="eyebrow" style="margin-bottom:16px">Outside</p>
+        <h2 class="h2">Aluminium and vegan leather</h2>
+        <p class="body">Aluminium top, base and baffle plate. Vegan leather over the front.</p>
+      </div>
+      <div class="progress" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec flush" aria-label="Cabinet materials">
+  <div class="wrap">
+    <div class="grid trio">
+      <figure><img src="shots/s09.webp" width="800" height="1000" loading="lazy" alt="The brushed black aluminium top panel with the Alexandria Audio mark engraved"><figcaption class="cap"><b>Plate V</b> · Aluminium top</figcaption></figure>
+      <figure><img src="shots/s10.webp" width="800" height="1000" loading="lazy" alt="The faceted front baffle wrapped in black vegan leather"><figcaption class="cap"><b>Plate VI</b> · Vegan leather</figcaption></figure>
+      <figure><img src="shots/s08.webp" width="800" height="1000" loading="lazy" alt="Low view of the aluminium base and its spikes"><figcaption class="cap"><b>Plate VII</b> · Aluminium base</figcaption></figure>
+    </div>
+    <div class="grid">
+      <div class="mr">
+        <span class="rule" aria-hidden="true"></span>
+        <p>Managed Resonance: each panel is given a different resonance, so no single one is left to dominate. A principle of construction, not a measurement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec panel" id="connection" aria-labelledby="bp-h">
+  <div class="wrap grid duo flip">
+    <figure class="d-fig">
+      <img src="shots/s07.webp" width="800" height="1000" loading="lazy" alt="The pair of white binding posts on the Atrium's rear plate">
+      <figcaption class="cap"><b>Plate VIII</b> · Binding posts</figcaption>
+    </figure>
+    <div class="d-text">
+      <p class="eyebrow" style="margin-bottom:16px">Connection</p>
+      <h2 class="h2" id="bp-h">WBT binding posts</h2>
+      <p class="body">Spades, bananas or bare wire. They click when tight.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper" id="finishes" aria-labelledby="fi-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Finishes</p>
+      <h2 class="h2" id="fi-h">Four finishes, one Indonesian veneer</h2>
+      <p class="lead">Mindi veneer, native to Indonesia. The grain shows through every one.</p>
+    </div>
+    <div class="grid fin">
+      <figure><img src="shots/finish-natural.webp" width="640" height="1040" loading="lazy" alt="The Atrium with Natural mindi-veneer side panels, a warm golden tone"><figcaption class="cap"><b>Natural</b></figcaption></figure>
+      <figure><img src="shots/finish-coffee.webp" width="640" height="1040" loading="lazy" alt="The Atrium with Coffee side panels, a dark brown"><figcaption class="cap"><b>Coffee</b></figcaption></figure>
+      <figure><img src="shots/finish-burgundy.webp" width="640" height="1040" loading="lazy" alt="The Atrium with Burgundy side panels, a deep red"><figcaption class="cap"><b>Burgundy</b></figcaption></figure>
+      <figure><img src="shots/finish-black.webp" width="640" height="1040" loading="lazy" alt="The Atrium with Black side panels, the veneer grain still visible"><figcaption class="cap"><b>Black</b></figcaption></figure>
+    </div>
+    <p class="fin-note"><span class="confirm">Confirm · renders; replace with photographs of each finish</span></p>
+  </div>
+</section>
+
+<section class="sec panel" id="bali" aria-labelledby="ba-h">
+  <div class="wrap grid">
+    <div class="ed-h">
+      <p class="eyebrow" style="margin-bottom:16px">The maker</p>
+      <h2 class="h2" id="ba-h">Hand-built in Bali</h2>
+      <p class="body" style="margin-top:22px">Since 2019.</p>
+    </div>
+    <div class="ed-body">
+      <div class="slot r-32"><b>Photograph needed</b>A scenic view of Bali</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper" id="specifications" aria-labelledby="sp-h">
+  <div class="wrap grid">
+    <div class="spec-label"><h2 id="sp-h">Specifications</h2></div>
+    <div class="spec-main">
+      <p class="ledger-h">Atrium · ledger</p>
+      <dl class="ledger">
+        <div><dt>Design</dt><dd>Two-way bass reflex floorstander</dd></div>
+        <div><dt>High-frequency driver</dt><dd>45 mm Dual Piston tweeter (25 mm dome, 45 mm cone)</dd></div>
+        <div><dt>Bass-midrange driver</dt><dd>220 mm, made for this speaker</dd></div>
+        <div><dt>Crossover</dt><dd>2.1 kHz</dd></div>
+        <div><dt>Sensitivity</dt><dd>90.5 dB (93.5 dB the pair)</dd></div>
+        <div><dt>Impedance</dt><dd>8 Ω nominal, 7.6 Ω minimum</dd></div>
+        <div><dt>Frequency range</dt><dd>35 Hz – 45 kHz</dd></div>
+        <div><dt>Amplifier</dt><dd>10 W or more, of good quality</dd></div>
+        <div><dt>Power handling</dt><dd>200 W</dd></div>
+        <div><dt>Tweeter power</dt><dd>450 W long term · 1,300 W short term (IEC 268-5)</dd></div>
+        <div><dt>Treble adjustment</dt><dd>Four-position rear dial, 0.25 dB steps</dd></div>
+        <div><dt>Dimensions (W × H × D)</dt><dd>350 × 1028 × 350 mm, without spikes</dd></div>
+        <div><dt>Finishes</dt><dd>Mindi veneer in Natural, Coffee, Burgundy or Black</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="paper own" id="price" aria-labelledby="pr-h">
+  <div class="wrap grid">
+    <div class="own-label">
+      <span class="rule" aria-hidden="true"></span>
+      <h2 id="pr-h">Price and ownership</h2>
+    </div>
+    <div class="own-main">
+      <dl class="ledger">
+        <div><dt>Price</dt><dd>US$17,200 the pair</dd></div>
+        <div><dt>Delivery</dt><dd>Each speaker travels in its own flight case, 45 kg</dd></div>
+        <div><dt>Warranty</dt><dd>3 years</dd></div>
+        <div><dt>Owner's manual</dt><dd><a href="../site/support/atrium-manual.html">Read the Atrium manual</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec flush" id="hear" aria-labelledby="cl-h">
+  <div class="wrap">
+    <figure class="close-fig"><img src="photos/show-cutout.webp" width="1200" height="1500" loading="lazy" alt="The Atrium: black faceted front, veneered side with brass vent"></figure>
+    <div class="grid">
+      <h2 class="close-h" id="cl-h">Hear the Atrium</h2>
+      <div class="close-body">
+        <p>In Bali, Singapore or Malaysia, by appointment.</p>
+        <a class="btn btn-p" href="https://wa.me/6282147707279">Request a demo on WhatsApp</a>
+      </div>
+    </div>
+    <h3 class="steps-h">After you message</h3>
+    <ol class="steps">
+      <li><span class="n" aria-hidden="true">1</span><p>Send a message.</p></li>
+      <li><span class="n" aria-hidden="true">2</span><p>We tell you the nearest place to listen: Bali, Singapore or Malaysia.</p></li>
+      <li><span class="n" aria-hidden="true">3</span><p>Hear it with your own music.</p></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="../site/index.html">
+      <img src="../site/assets/img/logo-emblem-gold-bright.png" width="467" height="379" loading="lazy" alt="">
+      <span class="wordmark">Alexandria Audio</span>
+    </a>
+    <p class="tag">Heartfelt Musical Experience… as Intended.</p>
+    <ul class="contact">
+      <li>Bali, Indonesia</li>
+      <li><a href="https://wa.me/6282147707279">WhatsApp +62 821 4770 7279</a></li>
+      <li><a href="mailto:info@alexandriaaudio.com">info@alexandriaaudio.com</a></li>
+      <li><a href="https://www.instagram.com/alexandriaaudio/">Instagram @alexandriaaudio</a></li>
+    </ul>
+    <ul class="small">
+      <li><a href="../site/speakers/index.html">Speakers</a></li>
+      <li><a href="../site/gravitas.html">Gravitas</a></li>
+      <li><a href="../site/story.html">Story</a></li>
+      <li><a href="../site/hear-it.html">Hear it</a></li>
+      <li><a href="../site/reviews.html">Reviews</a></li>
+      <li><a href="../site/journal/index.html">Journal</a></li>
+      <li><a href="../site/support/index.html">Owner support</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="bbar" role="region" aria-label="Atrium demo request">
+  <span class="bn">Atrium</span>
+  <a class="btn btn-p" href="https://wa.me/6282147707279">WhatsApp</a>
+</div>
+
+<script>
+(() => {
+  const still = document.documentElement.classList.contains('still');
+  const params = new URLSearchParams(location.search);
+  const h = parseFloat(params.get('hold')), holdSeq = params.get('seq');          // test aid: ?seq=room&hold=0.5
+  const pad = i => String(i).padStart(4, '0');
+
+  const seqs = [...document.querySelectorAll('.seq')].map(el => {
+    const N = +el.dataset.n, path = el.dataset.path, stage = el.querySelector('.stage'), canvas = el.querySelector('canvas');
+    const s = { el, N, stage, canvas, ctx: canvas.getContext('2d'), bar: el.querySelector('.progress i'), hint: el.querySelector('.hint'),
+                caps: [...el.querySelectorAll('.scap')], imgs: new Array(N + 1), target: 0, cur: 0, last: '', want: 1, drawn: -1, started: false,
+                src: i => `${path}${pad(i)}.webp`, hold: (holdSeq === el.id && h >= 0 && h <= 1) ? h : -1 };
+    el.querySelector('.poster').src = s.src(+el.dataset.poster || 1);
+    return s;
+  });
+  if (still) return;                                                            // stills: nothing else to do
+
+  const ready = (s, k) => k >= 1 && k <= s.N && s.imgs[k] && s.imgs[k].complete && s.imgs[k].naturalWidth > 0;
+  const nearest = (s, f) => { for (let d = 0; d < s.N; d++) for (const k of [f - d, f + d]) if (ready(s, k)) return k; return 0; };
+  const fit = s => {
+    const w = Math.min(s.canvas.getAttribute('width') | 0 || 1080, Math.max(360, Math.round(s.canvas.clientWidth * Math.min(devicePixelRatio || 1, 2))));
+    if (s.canvas.width !== w) { s.canvas.width = w; s.canvas.height = Math.round(w * 1.25); s.last = ''; }
+  };
+  // Draw position p (0..1): the frame below it, with the next frame blended over by the fractional part.
+  const render = s => {
+    const p = s.cur, pos = p * (s.N - 1), fl = Math.floor(pos + 1e-6), k = 1 + fl, a = Math.round((pos - fl) * 20) / 20;
+    const base = ready(s, k) ? k : nearest(s, k);
+    if (base) {
+      const blend = base === k && a > 0 && ready(s, k + 1) ? a : 0, sig = base + ':' + blend + ':' + s.canvas.width;
+      if (sig !== s.last) {
+        s.ctx.globalAlpha = 1; s.ctx.drawImage(s.imgs[base], 0, 0, s.canvas.width, s.canvas.height);
+        if (blend) { s.ctx.globalAlpha = blend; s.ctx.drawImage(s.imgs[base + 1], 0, 0, s.canvas.width, s.canvas.height); s.ctx.globalAlpha = 1; }
+        s.last = sig; s.drawn = blend >= 0.5 ? base + 1 : base;
+      }
+    }
+    if (s.bar) s.bar.style.transform = `scaleX(${p.toFixed(4)})`;
+    if (s.hint) s.hint.style.opacity = p > 0.02 ? 0 : 1;
+    for (const c of s.caps) c.classList.toggle('on', p >= +c.dataset.from && p < +c.dataset.to);
+  };
+  // Frames load when a sequence comes within two screens: key frames first, then filling in.
+  const start = s => {
+    if (s.started) return; s.started = true; fit(s);
+    const order = [1, s.N, Math.round(s.N * 0.5), Math.round(s.N * 0.25), Math.round(s.N * 0.75)];
+    for (let st = 8; st >= 1; st = Math.floor(st / 2)) for (let i = 1; i <= s.N; i += st) if (!order.includes(i)) order.push(i);
+    for (const i of order) { const im = new Image(); im.decoding = 'async'; im.onload = () => { if (im.decode) im.decode().catch(() => {}); s.last = ''; render(s); }; im.src = s.src(i); s.imgs[i] = im; }
+  };
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) start(seqs.find(s => s.el === e.target)); }), { rootMargin: '200% 0px' }) : null;
+  seqs.forEach((s, i) => { if (i === 0 || !io) start(s); else io.observe(s.el); });
+
+  // Progress is measured against the stage's own height (100svh), which does not change when a phone's address bar hides.
+  const measure = s => {
+    const span = s.el.offsetHeight - s.stage.offsetHeight;
+    s.target = s.hold >= 0 ? s.hold : Math.min(1, Math.max(0, -s.el.getBoundingClientRect().top / span));
+    s.want = 1 + Math.round(s.target * (s.N - 1));
+  };
+  // The drawn position eases towards the scroll position, so wheel steps and flicks glide.
+  let running = false, rafSeen = false, lastTick = 0;
+  const tick = () => {
+    rafSeen = true; lastTick = performance.now(); let moving = false;
+    for (const s of seqs) {
+      if (!s.started) continue;
+      const d = s.target - s.cur;
+      if (d !== 0) { s.cur = Math.abs(d) < 0.0004 ? s.target : s.cur + d * 0.16; render(s); if (s.cur !== s.target) moving = true; }
+    }
+    if (moving) requestAnimationFrame(tick); else running = false;
+  };
+  const snap = () => { for (const s of seqs) if (s.started) { s.cur = s.target; render(s); } running = false; };
+  // begin loading a sequence once it is within three screens (does not rely on IntersectionObserver alone)
+  const near = s => { const r = s.el.getBoundingClientRect(); return r.top < innerHeight * 4 && r.bottom > -innerHeight * 2; };
+  const kick = () => {
+    for (const s of seqs) if (!s.started && near(s)) start(s);
+    seqs.forEach(measure);
+    if (running && rafSeen && performance.now() - lastTick > 300) snap();       // browser stopped delivering frames mid-glide
+    if (!running) { running = true; rafSeen = false; requestAnimationFrame(tick); setTimeout(() => { if (!rafSeen) snap(); }, 150); }
+  };
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', () => { seqs.forEach(s => s.started && fit(s)); kick(); });
+  seqs.forEach(s => { if (s.hold >= 0) { start(s); s.el.scrollIntoView(); } measure(s); s.cur = s.target; if (s.started) render(s); });
+
+  // self-test: ?motion=1&selftest=1 scrolls through every sequence and records what was drawn
+  if (params.get('selftest') === '1') {
+    const out = document.createElement('pre'); out.id = 'selftest'; document.body.appendChild(out);
+    const rows = [], stops = []; seqs.forEach((s, i) => [0, 0.5, 1].forEach(p => stops.push([i, p])));
+    const step = i => {
+      if (i === stops.length) { out.textContent = rows.map(r => JSON.stringify(r)).join(' | '); scrollTo(0, 0); return; }
+      const [si, p] = stops[i], s = seqs[si];
+      scrollTo(0, s.el.offsetTop + p * (s.el.offsetHeight - s.stage.offsetHeight)); dispatchEvent(new Event('scroll'));
+      setTimeout(() => { rows.push({ seq: s.el.id, stop: p, loaded: s.imgs.filter(m => m && m.complete && m.naturalWidth).length + '/' + s.N, wanted: s.want, drawn: s.drawn,
+        cap: s.caps.findIndex(c => c.classList.contains('on')), sticky: Math.round(s.canvas.getBoundingClientRect().top) }); step(i + 1); }, 1500);
+    };
+    setTimeout(() => step(0), 1500);
+  }
+})();
+</script>
+</body>
+</html>

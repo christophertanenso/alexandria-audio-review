@@ -535,7 +535,10 @@
     if (moving) requestAnimationFrame(tick); else running = false;
   };
   const snap = () => { for (const s of seqs) if (s.started) { s.cur = s.target; render(s); } running = false; };
+  // begin loading a sequence once it is within three screens (does not rely on IntersectionObserver alone)
+  const near = s => { const r = s.el.getBoundingClientRect(); return r.top < innerHeight * 4 && r.bottom > -innerHeight * 2; };
   const kick = () => {
+    for (const s of seqs) if (!s.started && near(s)) start(s);
     seqs.forEach(measure);
     if (running && rafSeen && performance.now() - lastTick > 300) snap();       // browser stopped delivering frames mid-glide
     if (!running) { running = true; rafSeen = false; requestAnimationFrame(tick); setTimeout(() => { if (!rafSeen) snap(); }, 150); }
