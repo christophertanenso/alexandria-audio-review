@@ -694,3 +694,62 @@ a.card:hover h3{color:var(--gold-bright)}
 .gv-svg path{vector-effect:non-scaling-stroke}
 .gv-exp{opacity:0}
 .gv-ctrl{padding:18px 0 0}
+
+/* ===== Hero, photo first: the whole show photo on the first screen, words on a band over the carpet ===== */
+.hero-p{padding:clamp(12px,2vh,24px) 0 clamp(30px,4vh,52px);border-bottom:1px solid var(--hairline-dark)}
+.hero-p-fig{position:relative;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--hairline-dark);
+  width:min(1280px,calc(100% - 2*clamp(20px,6vw,80px)),max(600px,calc((100svh - 190px)*2.066)))}
+.hero-p-fig img{display:block;width:100%;height:auto}
+.hero-p-over{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;
+  padding:clamp(44px,8%,96px) clamp(18px,2.6vw,36px) clamp(14px,1.9vw,26px);
+  background:linear-gradient(to top,rgba(22,16,9,.94) 0%,rgba(22,16,9,.8) 52%,rgba(22,16,9,0) 100%)}
+.hero-p-h1{font:500 clamp(23px,2.55vw,40px)/1.07 var(--serif);color:var(--paper);letter-spacing:-.005em;max-width:15.5em;margin:0;text-wrap:balance}
+.hero-p-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}
+.hero-p-acts .btn{min-height:46px;padding-top:11px;padding-bottom:11px;border-radius:12px}
+.hero-p-foot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin-top:clamp(16px,2.4vh,26px)}
+.hero-p-sub{font:400 clamp(15px,1.15vw,18px)/1.55 var(--text);color:var(--d-sub);max-width:40em}
+.hero-p-cap{font:400 12px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--d-cap)}
+@media (max-width:860px){
+  .hero-p-fig{width:calc(100% - 32px);border:0;border-radius:0;overflow:visible}
+  .hero-p-fig img{border-radius:12px;border:1px solid var(--hairline-dark)}
+  .hero-p-over{position:static;background:none;padding:20px 0 0;flex-direction:column;align-items:stretch}
+  .hero-p-h1{font-size:clamp(30px,8vw,40px);max-width:none}
+  .hero-p-acts .btn{flex:1 1 240px}
+  .hero-p-foot{align-items:flex-start;text-align:left}
+  .hero-p-cap{letter-spacing:.08em}
+}
+
+/* ===== Range tiles: price line, drawing plate, and the Imperium row ===== */
+.tile .price{margin-top:auto;font:500 23px/1.2 var(--serif);color:var(--paper)}
+.tile .price > span:not(.confirm){font:400 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--d-cap);margin-left:6px}
+.tile .price .confirm{font-size:11px}
+.tile .price + .meta{margin-top:14px}
+.plate img.draw{padding:14%}
+.tile .plate img{transition:transform .5s ease}
+.tile:hover .plate img.photo{transform:scale(1.03)}
+.also{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;margin-top:44px;padding:20px 0;border-top:1px solid var(--hairline-dark);border-bottom:1px solid var(--hairline-dark);text-decoration:none;color:inherit}
+.also-k{font:400 12px/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--d-cap)}
+.also-n{font:500 28px/1.1 var(--serif);color:var(--paper)}
+.also-l{flex:1 1 320px;font:400 17px/1.6 var(--text);color:var(--d-body)}
+.also .view{font:400 12px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--paper);border-bottom:1px solid var(--gold-bright);padding-bottom:4px}
+.also:hover .view,.also:hover .also-n{color:var(--gold-bright)}
+
+/* ===== Speakers index: the whole card is the link ===== */
+.rcard{position:relative;cursor:pointer;transition:background-color .25s ease}
+.rcard .tlink::after{content:"";position:absolute;inset:0;z-index:1}
+.rcard .plate{transition:border-color .25s ease}
+.rcard .plate img{transition:transform .6s ease}
+.rcard:hover .plate{border-color:var(--gold-bright)}
+.rcard:hover .plate img{transform:scale(1.02)}
+.rcard:hover .tlink{color:var(--gold-bright)}
+.rcard:hover .h2{color:var(--gold-bright)}
+@media (prefers-reduced-motion:reduce){.tile .plate img,.rcard .plate img{transition:none}.tile:hover .plate img.photo,.rcard:hover .plate img{transform:none}}
+.hero-p-over{flex-wrap:nowrap;padding-top:clamp(36px,6%,80px)}
+.hero-p-h1{flex:1 1 auto;min-width:0}
+.hero-p-acts{flex:0 0 auto;flex-wrap:nowrap}
+@media (max-width:860px){.hero-p-over{flex-wrap:wrap;padding-top:20px}.hero-p-acts{flex-wrap:wrap}}
+.rcard .figs{flex-wrap:wrap;row-gap:22px}
+.rcard .fig{padding:2px 28px}
+.rcard .fig:first-child{padding-left:0;border-left:0}
+.rcard .fig .v{font-size:clamp(24px,2.1vw,32px)}
+@media (max-width:640px){.rcard .fig{padding-left:0;border-left:0}}
