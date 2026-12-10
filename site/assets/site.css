@@ -686,3 +686,11 @@ a.card:hover h3{color:var(--gold-bright)}
 .x3d-notes li.is-on{background:rgba(212,170,90,.08)}
 .x3d-notes li.is-on .n{color:var(--paper)}
 @media (max-width:860px){.x3d.is-3d .x3d-stage{height:min(78vh,560px)}.x3d-ctrl{padding:16px 16px 0}}
+
+/* ===== Gravitas: module drawing, closed and apart ===== */
+.gv-fig{grid-column:auto;max-width:980px;margin:0 auto;padding:32px 28px 22px}
+.gv-stage{color:var(--gold-bright);display:flex;justify-content:center}
+.gv-svg{width:100%;max-width:640px;height:auto;stroke-width:1.4px}
+.gv-svg path{vector-effect:non-scaling-stroke}
+.gv-exp{opacity:0}
+.gv-ctrl{padding:18px 0 0}
