@@ -35,7 +35,7 @@
     var dur=sp.frames[sp.frames.length-1], cur=0, anim=null, tour=-1;
     var r0=parseFloat(HOME.orbit.split(' ')[2]), ty=parseFloat(HOME.target.split(' ')[1]);
     function at(k,t){var fr=sp.frames,tr=sp.tracks[k];for(var i=1;i<fr.length;i++){if(t<=fr[i]){var a=fr[i-1],b=fr[i],u=b>a?(t-a)/(b-a):0;return tr[i-1].map(function(v,j){return v+(tr[i][j]-v)*u})}}return tr[tr.length-1]}
-    function vis(){mv.querySelectorAll('.x3d-dot').forEach(function(d){var h=mv.queryHotspot(d.getAttribute('slot'));d.classList.toggle('is-back',!!h&&h.facingCamera===false)})}
+    function vis(){mv.querySelectorAll('.x3d-dot').forEach(function(d){var sl=d.getAttribute('slot');if(sl==='hotspot-'+INSIDE)return;var h=mv.queryHotspot(sl);d.classList.toggle('is-back',!!h&&h.facingCamera===false)})}
     function set(v){
       cur=Math.max(0,Math.min(1,v)); range.value=Math.round(cur*1000);
       mv.currentTime=Math.min((mv.duration>dur?mv.duration-dur:0)+cur*dur,(mv.duration||dur)-0.002);

@@ -668,7 +668,7 @@ a.card:hover h3{color:var(--gold-bright)}
 .x3d .x3d-stage{position:relative}
 .x3d .x3d-open{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);box-shadow:0 6px 24px rgba(0,0,0,.35)}
 .x3d.is-3d{padding:0 0 22px;overflow:hidden}
-.x3d.is-3d .x3d-stage{height:clamp(460px,72vh,760px);background:radial-gradient(ellipse at 50% 40%,#2c2216 0%,var(--walnut-2) 70%)}
+.x3d.is-3d .x3d-stage{height:clamp(380px,calc(100svh - 250px),720px);background:radial-gradient(ellipse at 50% 40%,#2c2216 0%,var(--walnut-2) 70%)}
 .x3d model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent}
 .x3d-dot{width:30px;height:30px;border-radius:50%;border:1px solid var(--gold-bright);background:rgba(22,16,9,.82);color:var(--gold-bright);font:400 12px/1 var(--mono);cursor:pointer;display:grid;place-items:center;padding:0;transition:opacity .25s,background .2s}
 .x3d-dot.is-back,.x3d-dot.is-off{opacity:0;pointer-events:none}
@@ -690,7 +690,7 @@ a.card:hover h3{color:var(--gold-bright)}
 /* ===== Gravitas: module drawing, closed and apart ===== */
 .gv-fig{grid-column:auto;max-width:980px;margin:0 auto;padding:32px 28px 22px}
 .gv-stage{color:var(--gold-bright);display:flex;justify-content:center}
-.gv-svg{width:100%;max-width:640px;height:auto;stroke-width:1.4px}
+.gv-svg{width:100%;max-width:640px;height:auto;max-height:calc(100svh - 300px);min-height:300px;stroke-width:1.4px}
 .gv-svg path{vector-effect:non-scaling-stroke}
 .gv-exp{opacity:0}
 .gv-ctrl{padding:18px 0 0}
