@@ -139,16 +139,27 @@
       <h2 class="h2" id="de-h">How it is built</h2>
     </div>
     <div class="grid">
-      <figure class="plate-d">
-        <img src="../assets/img/atrium-exploded-light.png" width="1060" height="1323" loading="lazy" alt="Exploded line drawing of the Atrium cabinet: baffle, drivers, internal brace frame and side panels with vent openings">
-        <figcaption class="cap"><b>Fig. I</b> · Atrium, construction overview</figcaption>
+      <figure class="plate-d x3d" id="x3d">
+        <div class="x3d-stage">
+          <img class="x3d-poster" src="../assets/img/atrium-exploded-light.png" width="1060" height="1323" loading="lazy" alt="Exploded line drawing of the Atrium cabinet: baffle, drivers, internal brace frame and side panels with vent openings">
+          <button type="button" class="btn btn-p x3d-open" data-src="../assets/3d/atrium.glb" data-spots="../assets/3d/atrium-spots.json">Open in 3D</button>
+        </div>
+        <div class="x3d-ctrl" hidden>
+          <label class="x3d-slide"><span>Closed</span><input type="range" min="0" max="1000" value="0" aria-label="Take the Atrium apart"><span>Apart</span></label>
+          <div class="x3d-btns">
+            <button type="button" class="btn btn-s x3d-toggle">Take it apart</button>
+            <button type="button" class="btn btn-s x3d-next">Show me round</button>
+          </div>
+          <p class="x3d-hint">Drag to turn it. Tap a number to learn more.</p>
+        </div>
+        <figcaption class="cap"><b>Fig. I</b> · Atrium, construction overview <span class="x3d-note">3D model is an illustration <span class="confirm">Confirm · 3D model accuracy with Henry</span></span></figcaption>
       </figure>
-      <ol class="notes">
-        <li><span class="n">1</span><p><strong>Dual Piston tweeter:</strong> a 25 mm dome and a 45 mm cone acting as one source.</p></li>
-        <li><span class="n">2</span><p><strong>220 mm bass-midrange driver,</strong> built for this speaker alone.</p></li>
-        <li><span class="n">3</span><p><strong>Side vents,</strong> one in each side panel, trimmed in brass.</p></li>
-        <li><span class="n">4</span><p><strong>Cabinet:</strong> a veneered timber column damped with synthetic leather, with aluminium top, bottom and sub-baffle. Managed Resonance: each panel is given a different resonance, so no single one is left to dominate. A principle of construction, not a measurement.</p></li>
-        <li><span class="n">5</span><p><strong>Rear panel:</strong> binding posts and a four-position treble dial.</p></li>
+      <ol class="notes x3d-notes">
+        <li data-spot="tweeter"><span class="n">1</span><p><strong>Dual Piston tweeter:</strong> a 25 mm dome and a 45 mm cone acting as one source.</p></li>
+        <li data-spot="woofer"><span class="n">2</span><p><strong>220 mm bass-midrange driver,</strong> built for this speaker alone.</p></li>
+        <li data-spot="vent"><span class="n">3</span><p><strong>Side vents,</strong> one in each side panel, trimmed in brass.</p></li>
+        <li data-spot="cabinet"><span class="n">4</span><p><strong>Cabinet:</strong> a veneered timber column damped with synthetic leather, with aluminium top, bottom and sub-baffle. Managed Resonance: each panel is given a different resonance, so no single one is left to dominate. A principle of construction, not a measurement.</p></li>
+        <li data-spot="rear"><span class="n">5</span><p><strong>Rear panel:</strong> binding posts and a four-position treble dial.</p></li>
       </ol>
     </div>
   </div>
@@ -258,6 +269,7 @@
 </section>
 
 </main>
+<script src="../assets/atrium-3d.js" defer></script>
 
 <footer class="foot">
   <div class="wrap">
