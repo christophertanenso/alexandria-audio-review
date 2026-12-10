@@ -629,3 +629,37 @@ a.card:hover h3{color:var(--gold-bright)}
 .pq .attr{display:block;margin-top:20px}
 .pq-more{margin-top:26px}
 @media (max-width:860px){.pq{padding:52px 20px}}
+
+/* ===== Zajno pass, whole site: centred heads, rounded frames and buttons ===== */
+:root{--rz:16px;--rz-s:12px}
+.btn{border-radius:var(--rz-s)}
+.btn-s{border-radius:10px}
+.plate,.pfig,.plate-d,.slot,.card .thumb,.story-fig img,.v-fig img,.figure img,.gallery img,.prose figure img,.hero-fig img{border-radius:var(--rz);overflow:hidden}
+.plate .slot,.pfig .slot,.card .thumb .slot{border-radius:0}
+.confirm{border-radius:6px}
+
+/* page heads: centred, as the home hero */
+.phead{text-align:center}
+.phead .wrap{display:flex;flex-direction:column;align-items:center}
+.page-h1{margin-left:auto;margin-right:auto}
+.phead .lead{margin-left:auto;margin-right:auto}
+.phead .acts{justify-content:center}
+
+/* section heads: centred */
+.sec-head{text-align:center;display:flex;flex-direction:column;align-items:center}
+.sec-head .lead{max-width:36em}
+
+/* product pages: name centred above one large framed photograph */
+@media (min-width:861px){
+  .phero{grid-template-columns:minmax(0,1fr);grid-template-areas:"band" "fig" "action";column-gap:0}
+  .band{align-items:center;text-align:center;justify-content:flex-start;padding:40px 0 34px}
+  .band > div{display:flex;flex-direction:column;align-items:center}
+  .pname-xl{margin:18px 0 0;text-indent:.14em}
+  .band .pos{margin:18px auto 0;padding-top:0;border-top:0}
+  .pfig{height:clamp(440px,calc(100vh - 420px),720px);border:1px solid var(--hairline-dark)}
+  .action{justify-content:center;border-top:0;padding:28px 0 36px}
+}
+@media (max-width:860px){
+  .pfig{border-radius:var(--rz-s)}
+}
+.split-b .sec-head,.sec-head.design-head{text-align:left;align-items:flex-start}
